@@ -83,6 +83,10 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
     if ( $lijn_kleuren ) {
         wp_add_inline_style( 'dvr-kaart-menu', $lijn_kleuren );
     }
+
+    // Plaatsnaam bij hoveren de kant op laten gaan waar geen kaart is.
+    $tooltip_pad = get_template_directory() . '/assets/js/kaart-tooltip.js';
+    wp_enqueue_script( 'dvr-kaart-tooltip', get_template_directory_uri() . '/assets/js/kaart-tooltip.js', array( 'dvr-kaart' ), filemtime( $tooltip_pad ), true );
     wp_enqueue_script( 'dvr-overlay', get_template_directory_uri() . '/assets/js/subpagina-overlay.js', array(), '1.0', true );
 
     if ( function_exists( 'droomvrouwroute_idee_assets' ) ) {
