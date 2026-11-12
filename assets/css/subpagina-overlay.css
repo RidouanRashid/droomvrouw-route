@@ -92,5 +92,9 @@ body.dvr-overlay-open .dvr-kaart-wrap {
         border-left: none;
         border-right: none;
         padding: 1.75rem 1.25rem 3rem;
+        /* Op mobiel vult het kader het hele scherm: dekkend, zodat titel,
+           menu en kaart er niet doorheen schemeren. */
+        background: var(--dvr-crème, #f4ecc9);
+        text-shadow: none;
     }
 }

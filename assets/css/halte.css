@@ -36,3 +36,11 @@
         min-height: calc(2.625rem * 6.2);
     }
 }
+
+/* Smal scherm: 5 in plaats van 7 haltes op de lijn, anders vallen de
+   buitenste bolletjes buiten beeld. */
+@media (max-width: 479px) {
+    .dvr-halte-ver {
+        display: none;
+    }
+}

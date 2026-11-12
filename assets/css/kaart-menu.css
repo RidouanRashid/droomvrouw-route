@@ -201,3 +201,149 @@
         bottom: 5rem;
     }
 }
+
+/* ========================================
+   Subpagina open: kaart op slot
+   (zie ook assets/js/kaart-interactie.js, die zet de kaart inert)
+   ======================================== */
+
+body.dvr-overlay-open .dvr-kaart-venster,
+body.dvr-overlay-open .dvr-zoek {
+    pointer-events: none;
+}
+
+body.dvr-overlay-open .dvr-kaart-venster {
+    cursor: default;
+}
+
+body.dvr-overlay-open .dvr-tooltip {
+    display: none !important;
+}
+
+/* ========================================
+   Smalle schermen (≤ 700px): menu achter een hamburgerknop,
+   zoals Mitchells menu op de haltepagina
+   ======================================== */
+
+.dvr-menu-knop {
+    display: none;
+}
+
+.dvr-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .dvr-kaart-wrap .dvr-titel {
+        z-index: 58;
+    }
+
+    .dvr-menu-knop {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 60;
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #050333;
+        cursor: pointer;
+    }
+
+    .dvr-menu-knop svg {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .dvr-menu-knop .dvr-menu-knop-dicht,
+    .dvr-menu-knop[aria-expanded="true"] .dvr-menu-knop-open {
+        display: none;
+    }
+
+    .dvr-menu-knop[aria-expanded="true"] .dvr-menu-knop-dicht {
+        display: block;
+        width: 2rem;
+        height: 2rem;
+    }
+
+    body.dvr-overlay-open .dvr-menu-knop {
+        display: none;
+    }
+
+    /* Het menu zelf: dicht = verborgen, open = schermvullend paneel */
+    .dvr-kaart-wrap .dvr-paneel-groep {
+        display: none;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 2.5rem;
+        max-width: none;
+        padding: 12.5rem 1.5rem 3rem;
+        overflow-y: auto;
+        background: #f4ecc8 url("../img/wash.webp") no-repeat left top / 16rem auto;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open .dvr-paneel {
+        text-align: left;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open summary {
+        font-size: 1.35rem;
+        pointer-events: none;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open ul {
+        align-items: stretch;
+        gap: 0;
+        margin-top: 0.75rem;
+        font-size: 1.1rem;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open .dvr-paneel-menu a,
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open .dvr-paneel-lijnen label {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid #d5cfaf;
+    }
+
+    /* Bolletje rechts van de lijnnaam, net als in Mitchells menu */
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open .dvr-paneel-lijnen label {
+        flex-direction: row-reverse;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open .dvr-paneel-lijnen label:has(.laag-toggle:checked) {
+        text-decoration: none;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel-groep.is-open .laag-toggle {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    /* Zoekbalk en ondertitel niet over het open menu heen */
+    .dvr-kaart-wrap.dvr-menu-open .dvr-zoek,
+    .dvr-kaart-wrap.dvr-menu-open .dvr-ondertitel {
+        visibility: hidden;
+    }
+}

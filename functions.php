@@ -64,7 +64,7 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
         droomvrouwroute_kaart_assets();
     }
 
-    wp_enqueue_style( 'dvr-overlay', get_template_directory_uri() . '/assets/css/subpagina-overlay.css', array( 'droomvrouwroute-style', 'dvr-kaart' ), '1.0' );
+    wp_enqueue_style( 'dvr-overlay', get_template_directory_uri() . '/assets/css/subpagina-overlay.css', array( 'droomvrouwroute-style', 'dvr-kaart' ), filemtime( get_template_directory() . '/assets/css/subpagina-overlay.css' ) );
 
     // Titel en menu op de kaart in de vormgeving van Mitchell, met per lijn
     // de kleur uit het CMS voor het bolletje bij "De lijnen".
@@ -87,6 +87,10 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
     // Plaatsnaam bij hoveren de kant op laten gaan waar geen kaart is.
     $tooltip_pad = get_template_directory() . '/assets/js/kaart-tooltip.js';
     wp_enqueue_script( 'dvr-kaart-tooltip', get_template_directory_uri() . '/assets/js/kaart-tooltip.js', array( 'dvr-kaart' ), filemtime( $tooltip_pad ), true );
+
+    // Kaart op slot als een subpagina open staat + hamburgermenu op mobiel.
+    $interactie_pad = get_template_directory() . '/assets/js/kaart-interactie.js';
+    wp_enqueue_script( 'dvr-kaart-interactie', get_template_directory_uri() . '/assets/js/kaart-interactie.js', array( 'dvr-kaart', 'dvr-overlay' ), filemtime( $interactie_pad ), true );
     wp_enqueue_script( 'dvr-overlay', get_template_directory_uri() . '/assets/js/subpagina-overlay.js', array(), '1.0', true );
 
     if ( function_exists( 'droomvrouwroute_idee_assets' ) ) {
