@@ -36,7 +36,7 @@
 @media (min-width: 64rem) {
     .dvr-kaart-wrap .dvr-paneel-groep {
         top: 4rem;
-        right: max(1rem, calc((100vw - 80rem) / 2 - 1rem));
+        right: 3rem; /* vast t.o.v. de rechterrand, op elk scherm */
         gap: 5rem;
     }
 }
