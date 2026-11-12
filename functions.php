@@ -49,3 +49,138 @@ function droomvrouwroute_enqueue_assets() {
     wp_enqueue_style( 'droomvrouwroute-style', get_stylesheet_uri(), array(), '1.0' );
 }
 add_action( 'wp_enqueue_scripts', 'droomvrouwroute_enqueue_assets' );
+
+/**
+ * Rendert de kaart (altijd dezelfde, echte, interactieve kaart — nooit een
+ * kopie) als basis van de pagina, met daarboven een overlay-kader. Op de
+ * voorpagina is dat kader leeg/verborgen; op een subpagina-URL (direct
+ * bezocht, of zonder JS) staat het al open met de inhoud van die pagina.
+ * JS (subpagina-overlay.js) neemt het daarna over: klikken op een
+ * menu-item haalt de volgende subpagina via de REST API op zonder dat de
+ * kaart ooit opnieuw geladen wordt.
+ */
+function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
+    if ( function_exists( 'droomvrouwroute_kaart_assets' ) ) {
+        droomvrouwroute_kaart_assets();
+    }
+
+    wp_enqueue_style( 'dvr-overlay', get_template_directory_uri() . '/assets/css/subpagina-overlay.css', array( 'droomvrouwroute-style', 'dvr-kaart' ), '1.0' );
+    wp_enqueue_script( 'dvr-overlay', get_template_directory_uri() . '/assets/js/subpagina-overlay.js', array(), '1.0', true );
+
+    if ( function_exists( 'droomvrouwroute_idee_assets' ) ) {
+        droomvrouwroute_idee_assets();
+    }
+
+    // Instagram's embed.js alleen laden als er echt een video-URL is
+    // ingesteld — anders onnodige laadtijd voor niets (zie checklist
+    // "Laadtijd checken" op de Instagram-kaart in Trello). De officiële
+    // embed is zelf al lazy en start nooit met geluid aan.
+    if ( trim( (string) get_option( 'options_instagram_video_url' ) ) ) {
+        wp_enqueue_script( 'dvr-instagram-embed', 'https://www.instagram.com/embed.js', array(), null, true );
+    }
+
+    $menu = function_exists( 'droomvrouwroute_subpagina_menu' ) ? droomvrouwroute_subpagina_menu() : array();
+    wp_localize_script( 'dvr-overlay', 'dvrOverlayData', array(
+        'restBase'  => esc_url_raw( rest_url( 'dvr/v1/subpagina/' ) ),
+        'homeUrl'   => esc_url_raw( home_url( '/' ) ),
+        'homeTitel' => 'De Droomvrouwroute',
+        'menu'      => $menu,
+    ) );
+
+    $fragment = null;
+    if ( $open_pagina_id && function_exists( 'dvr_subpagina_fragment' ) ) {
+        $fragment = dvr_subpagina_fragment( $open_pagina_id );
+    }
+    ?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+    <meta charset="<?php bloginfo( 'charset' ); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php wp_head(); ?>
+</head>
+<body <?php body_class( $fragment ? 'dvr-overlay-open' : '' ); ?>>
+
+<?php echo function_exists( 'droomvrouwroute_kaart_shortcode' ) ? droomvrouwroute_kaart_shortcode() : ''; ?>
+
+<div id="dvr-overlay" class="dvr-overlay<?php echo $fragment ? ' is-open' : ''; ?>">
+    <div class="dvr-overlay-paneel" role="dialog" aria-modal="true">
+        <button type="button" class="dvr-overlay-sluiten" data-dvr-overlay-sluiten aria-label="Sluiten">&times;</button>
+        <div class="dvr-overlay-inhoud" id="dvr-overlay-inhoud"><?php if ( $fragment ) : ?><h1><?php echo esc_html( $fragment['title'] ); ?></h1><?php echo $fragment['html']; ?><?php endif; ?></div>
+    </div>
+</div>
+
+<?php wp_footer(); ?>
+</body>
+</html>
+    <?php
+}
+
+/**
+ * Haltepagina (single-infopunt.php): eigen stylesheet, alleen op die pagina.
+ * Opzet naar het ontwerp van de haltepagina's uit de projecten-merge
+ * (single-dv_location.php), met het menu-lettertype van de kaart.
+ */
+function droomvrouwroute_halte_assets() {
+    if ( ! is_singular( 'infopunt' ) ) {
+        return;
+    }
+    $pad = get_template_directory() . '/assets/css/halte.css';
+    wp_enqueue_style( 'dvr-halte', get_template_directory_uri() . '/assets/css/halte.css', array( 'droomvrouwroute-style' ), file_exists( $pad ) ? filemtime( $pad ) : '1.0' );
+}
+add_action( 'wp_enqueue_scripts', 'droomvrouwroute_halte_assets' );
+
+/**
+ * De lijn (laag) waar een halte bij hoort, plus alle haltes op die lijn in
+ * dezelfde volgorde als op de kaart (op titel). De basisroute gaat voor,
+ * omdat alleen haltes op de basisroute als puntje op de kaart staan.
+ *
+ * @return array{laag: WP_Term|null, haltes: WP_Post[]}
+ */
+function droomvrouwroute_halte_lijn( $post_id ) {
+    $lagen = wp_get_post_terms( $post_id, 'laag' );
+    if ( is_wp_error( $lagen ) || empty( $lagen ) ) {
+        return array( 'laag' => null, 'haltes' => array( get_post( $post_id ) ) );
+    }
+
+    $laag = $lagen[0];
+    foreach ( $lagen as $kandidaat ) {
+        if ( 'basisroute' === $kandidaat->slug ) {
+            $laag = $kandidaat;
+            break;
+        }
+    }
+
+    $haltes = get_posts( array(
+        'post_type'      => 'infopunt',
+        'posts_per_page' => -1,
+        'orderby'        => 'title',
+        'order'          => 'ASC',
+        'tax_query'      => array(
+            array(
+                'taxonomy' => 'laag',
+                'field'    => 'term_id',
+                'terms'    => $laag->term_id,
+            ),
+        ),
+    ) );
+
+    return array( 'laag' => $laag, 'haltes' => $haltes ? $haltes : array( get_post( $post_id ) ) );
+}
+
+/**
+ * Afbeeldingen van een halte: de foto uit het infopunt-veld en de
+ * uitgelichte afbeelding (als die anders is). Geeft attachment-ID's of URL's.
+ */
+function droomvrouwroute_halte_afbeeldingen( $post_id ) {
+    $afbeeldingen = array();
+    $foto = get_post_meta( $post_id, 'foto', true );
+    if ( $foto ) {
+        $afbeeldingen[] = $foto;
+    }
+    $uitgelicht = get_post_thumbnail_id( $post_id );
+    if ( $uitgelicht && (string) $uitgelicht !== (string) $foto ) {
+        $afbeeldingen[] = $uitgelicht;
+    }
+    return $afbeeldingen;
+}
