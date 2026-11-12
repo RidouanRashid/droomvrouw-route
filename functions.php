@@ -117,18 +117,68 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
 }
 
 /**
- * Haltepagina (single-infopunt.php): eigen stylesheet, alleen op die pagina.
- * Opzet naar het ontwerp van de haltepagina's uit de projecten-merge
- * (single-dv_location.php), met het menu-lettertype van de kaart.
+ * Haltepagina (single-infopunt.php) in de vormgeving van Mitchell: op die
+ * pagina het Tailwind-stylesheet uit de projecten-merge (assets/dist/main.css,
+ * bouwen met `npm run build`) plus menu.js en carousel.js, in plaats van de
+ * algemene thema-stylesheet. assets/css/halte.css zet het menu in het
+ * lettertype van de kaart.
  */
 function droomvrouwroute_halte_assets() {
     if ( ! is_singular( 'infopunt' ) ) {
         return;
     }
-    $pad = get_template_directory() . '/assets/css/halte.css';
-    wp_enqueue_style( 'dvr-halte', get_template_directory_uri() . '/assets/css/halte.css', array( 'droomvrouwroute-style' ), file_exists( $pad ) ? filemtime( $pad ) : '1.0' );
+    $dir = get_template_directory();
+    $uri = get_template_directory_uri();
+
+    wp_dequeue_style( 'droomvrouwroute-style' );
+    wp_enqueue_style( 'droomvrouw', "$uri/assets/dist/main.css", array(), filemtime( "$dir/assets/dist/main.css" ) );
+    wp_enqueue_style( 'dvr-halte', "$uri/assets/css/halte.css", array( 'droomvrouw' ), filemtime( "$dir/assets/css/halte.css" ) );
+
+    if ( function_exists( 'wp_enqueue_script_module' ) ) {
+        wp_enqueue_script_module( 'droomvrouw-menu', "$uri/assets/js/menu.js", array(), filemtime( "$dir/assets/js/menu.js" ) );
+        wp_enqueue_script_module( 'droomvrouw-carousel', "$uri/assets/js/carousel.js", array(), filemtime( "$dir/assets/js/carousel.js" ) );
+    }
 }
-add_action( 'wp_enqueue_scripts', 'droomvrouwroute_halte_assets' );
+add_action( 'wp_enqueue_scripts', 'droomvrouwroute_halte_assets', 20 );
+
+/**
+ * Zet de klasse "js" op <html> op de haltepagina, zodat de js:-varianten uit
+ * Mitchells stylesheet (o.a. de hamburgerknop op mobiel) werken.
+ */
+function droomvrouwroute_halte_js_klasse() {
+    if ( is_singular( 'infopunt' ) ) {
+        echo "<script>document.documentElement.classList.add('js')</script>\n";
+    }
+}
+add_action( 'wp_head', 'droomvrouwroute_halte_js_klasse', 0 );
+
+/**
+ * Genummerd halte-bolletje, zoals dv_marker() uit de projecten-merge.
+ */
+function droomvrouwroute_halte_marker( $nummer, $actief = false, $klasse = 'size-12' ) {
+    $klassen = 'dv-marker dv-marker--circle relative inline-grid shrink-0 place-items-center ' . $klasse . ( $actief ? ' is-active' : '' );
+    $svg     = sprintf(
+        '<svg viewBox="0 0 48 48" class="size-full overflow-visible" focusable="false"><circle cx="24" cy="24" r="22" fill="var(--marker-fill, #f4ecc8)" stroke="var(--marker-stroke, var(--line, #2f6e95))" stroke-width="4" stroke-linejoin="round"/><text x="24" y="24" text-anchor="middle" dominant-baseline="central" font-family="Verdana, sans-serif" font-weight="700" font-size="15" fill="var(--marker-ink, #050333)">%d</text></svg>',
+        (int) $nummer
+    );
+    return sprintf( '<span class="%s" aria-hidden="true">%s</span>', esc_attr( $klassen ), $svg );
+}
+
+/**
+ * Lichte lijnkleur? Dan krijgt de lijn een schaduw (is-light-line), zoals
+ * dv_is_light_color() uit de projecten-merge.
+ */
+function droomvrouwroute_is_lichte_kleur( $hex ) {
+    $hex = ltrim( (string) $hex, '#' );
+    if ( 3 === strlen( $hex ) ) {
+        $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    }
+    if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+        return false;
+    }
+    list( $r, $g, $b ) = array_map( 'hexdec', str_split( $hex, 2 ) );
+    return ( 0.2126 * $r + 0.7152 * $g + 0.0722 * $b ) / 255 > 0.8;
+}
 
 /**
  * De lijn (laag) waar een halte bij hoort, plus alle haltes op die lijn in
