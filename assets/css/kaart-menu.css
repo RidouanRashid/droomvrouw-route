@@ -1,0 +1,140 @@
+/* ========================================
+   KAART: titel en menu in de vormgeving van Mitchell
+   (zelfde als de kop van de haltepagina, header.php uit de projecten-merge).
+   Overschrijft de titel en "De lijnen"/"Menu" uit de kaart-plugin
+   (plattegrond.css). Het menu blijft in het lettertype van de kaart:
+   Trebuchet MS Bold met 0.2em letterafstand.
+   ======================================== */
+
+/* ---- Titel linksboven ---- */
+.dvr-kaart-wrap .dvr-titel {
+    left: 0.75em;
+    top: 0.8em;
+    font-family: Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    color: #1a2c3d;
+}
+
+@media (min-width: 64rem) {
+    .dvr-kaart-wrap .dvr-titel {
+        font-size: 2.1rem;
+    }
+}
+
+/* ---- "De lijnen" + "Menu" rechtsboven ---- */
+.dvr-kaart-wrap .dvr-paneel-groep {
+    top: 2rem;
+    right: 1.25rem;
+    gap: 2.5rem;
+    max-width: none;
+    flex-wrap: nowrap;
+}
+
+@media (min-width: 64rem) {
+    .dvr-kaart-wrap .dvr-paneel-groep {
+        top: 4rem;
+        right: max(4rem, calc((100vw - 80rem) / 2 + 4rem));
+        gap: 5rem;
+    }
+}
+
+.dvr-kaart-wrap .dvr-paneel,
+.dvr-kaart-wrap .dvr-paneel summary,
+.dvr-kaart-wrap .dvr-paneel ul,
+.dvr-kaart-wrap .dvr-paneel a,
+.dvr-kaart-wrap .dvr-paneel label {
+    font-family: 'Trebuchet MS', 'Trebuchet MS Bold', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.dvr-kaart-wrap .dvr-paneel summary {
+    font-size: 1.25rem;
+    padding: 0;
+}
+
+@media (min-width: 64rem) {
+    .dvr-kaart-wrap .dvr-paneel summary {
+        font-size: 1.6rem;
+    }
+}
+
+.dvr-kaart-wrap .dvr-paneel-lijnen summary {
+    color: #050333;
+}
+
+.dvr-kaart-wrap .dvr-paneel-menu summary {
+    color: #6b6655;
+}
+
+.dvr-kaart-wrap .dvr-paneel ul {
+    margin-top: 0.5rem;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #6b6655;
+}
+
+.dvr-kaart-wrap .dvr-paneel-menu a,
+.dvr-kaart-wrap .dvr-paneel-lijnen label {
+    color: #6b6655;
+    text-decoration: none;
+}
+
+.dvr-kaart-wrap .dvr-paneel-menu a:hover,
+.dvr-kaart-wrap .dvr-paneel-menu a:focus-visible,
+.dvr-kaart-wrap .dvr-paneel-lijnen label:hover {
+    color: #050333;
+    text-decoration: none;
+}
+
+/* Aangevinkte lijn: donker en onderstreept, zoals de actieve lijn in Mitchells menu */
+.dvr-kaart-wrap .dvr-paneel-lijnen label:has(.laag-toggle:checked) {
+    color: #050333;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+}
+
+/* Vinkje als gekleurd bolletje (Mitchells nav-dot): leeg = uit, vol = aan.
+   De kleur per lijn komt uit het CMS (zie droomvrouwroute_render_kaart_pagina). */
+.dvr-kaart-wrap .laag-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin: 0;
+    border: 2px solid var(--dot, #2f6e95);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.dvr-kaart-wrap .laag-toggle:checked {
+    background: var(--dot, #2f6e95);
+}
+
+.dvr-kaart-wrap .laag-toggle:focus-visible {
+    outline: 3px solid #050333;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .dvr-kaart-wrap .dvr-paneel-groep {
+        gap: 1.25rem;
+        flex-wrap: wrap;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel summary {
+        font-size: 1rem;
+    }
+
+    .dvr-kaart-wrap .dvr-paneel ul {
+        font-size: 0.85rem;
+        gap: 0.3rem;
+    }
+}

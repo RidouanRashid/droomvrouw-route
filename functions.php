@@ -65,6 +65,24 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
     }
 
     wp_enqueue_style( 'dvr-overlay', get_template_directory_uri() . '/assets/css/subpagina-overlay.css', array( 'droomvrouwroute-style', 'dvr-kaart' ), '1.0' );
+
+    // Titel en menu op de kaart in de vormgeving van Mitchell, met per lijn
+    // de kleur uit het CMS voor het bolletje bij "De lijnen".
+    $kaart_menu_pad = get_template_directory() . '/assets/css/kaart-menu.css';
+    wp_enqueue_style( 'dvr-kaart-menu', get_template_directory_uri() . '/assets/css/kaart-menu.css', array( 'dvr-kaart', 'dvr-overlay' ), filemtime( $kaart_menu_pad ) );
+    $lijn_kleuren = '';
+    $kaart_lagen  = get_terms( array( 'taxonomy' => 'laag', 'hide_empty' => false ) );
+    if ( ! is_wp_error( $kaart_lagen ) ) {
+        foreach ( $kaart_lagen as $kaart_laag ) {
+            $kleur = sanitize_hex_color( (string) get_term_meta( $kaart_laag->term_id, 'kleur', true ) );
+            if ( $kleur ) {
+                $lijn_kleuren .= sprintf( '.laag-toggle[data-laag="%s"]{--dot:%s}', esc_attr( $kaart_laag->slug ), $kleur );
+            }
+        }
+    }
+    if ( $lijn_kleuren ) {
+        wp_add_inline_style( 'dvr-kaart-menu', $lijn_kleuren );
+    }
     wp_enqueue_script( 'dvr-overlay', get_template_directory_uri() . '/assets/js/subpagina-overlay.js', array(), '1.0', true );
 
     if ( function_exists( 'droomvrouwroute_idee_assets' ) ) {

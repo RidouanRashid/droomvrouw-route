@@ -1,23 +1,12 @@
 <?php
 /**
  * Kop van de haltepagina in de vormgeving van Mitchell (header.php uit de
- * projecten-merge): logo linksboven op de aquarel-vlek, rechts "De lijnen"
- * en "Menu", op mobiel achter een hamburgerknop (assets/js/menu.js).
- * De lijnen en het menu komen uit de kaart-plugin (laag-termen en
- * droomvrouwroute_subpagina_menu()).
+ * projecten-merge): logo linksboven op de aquarel-vlek, rechts het "Menu",
+ * op mobiel achter een hamburgerknop (assets/js/menu.js). Het menu komt uit
+ * de kaart-plugin (droomvrouwroute_subpagina_menu()). "De lijnen" staat
+ * alleen op de kaart zelf.
  */
 $dvr_menu  = function_exists( 'droomvrouwroute_subpagina_menu' ) ? droomvrouwroute_subpagina_menu() : array();
-$dvr_lagen = get_terms( array(
-    'taxonomy'   => 'laag',
-    'hide_empty' => false,
-    'meta_key'   => 'volgorde',
-    'orderby'    => 'meta_value_num',
-    'order'      => 'ASC',
-) );
-if ( is_wp_error( $dvr_lagen ) ) {
-    $dvr_lagen = array();
-}
-$dvr_huidige_laag = $args['laag'] ?? null;
 ?>
 <a href="#main" class="skip-link sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-3 focus:font-sans focus:text-paper">Naar de inhoud</a>
 
@@ -38,25 +27,6 @@ $dvr_huidige_laag = $args['laag'] ?? null;
 
         <nav id="site-nav" class="nav-panel" aria-label="Hoofdmenu">
             <div class="flex flex-col gap-10 lg:flex-row lg:gap-20 lg:pt-2">
-                <?php if ( $dvr_lagen ) : ?>
-                    <div>
-                        <p id="nav-lines-title" class="nav-heading text-ink">De lijnen</p>
-                        <ul class="nav-list nav-list--lines" aria-labelledby="nav-lines-title">
-                            <?php foreach ( $dvr_lagen as $dvr_laag ) :
-                                $dvr_dot = get_term_meta( $dvr_laag->term_id, 'kleur', true ) ?: '#2f6e95';
-                                $dvr_is  = $dvr_huidige_laag && $dvr_huidige_laag->term_id === $dvr_laag->term_id;
-                                ?>
-                                <li>
-                                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php echo $dvr_is ? ' aria-current="page"' : ''; ?>>
-                                        <span><?php echo esc_html( $dvr_laag->name ); ?></span>
-                                        <span class="nav-dot" style="--dot: <?php echo esc_attr( $dvr_dot ); ?>" aria-hidden="true"></span>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-                <?php endif; ?>
-
                 <?php if ( $dvr_menu ) : ?>
                     <div>
                         <p id="nav-menu-title" class="nav-heading text-muted">Menu</p>
