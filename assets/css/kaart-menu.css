@@ -347,3 +347,33 @@ body.dvr-overlay-open .dvr-tooltip {
         visibility: hidden;
     }
 }
+
+/* ========================================
+   Meer kleur in "De lijnen": naam in de kleur van de lijn
+   (--dot, per lijn gezet in droomvrouwroute_render_kaart_pagina)
+   ======================================== */
+
+.dvr-kaart-wrap .dvr-paneel-lijnen label {
+    color: var(--dot, #2f6e95);
+    opacity: 0.7;
+}
+
+.dvr-kaart-wrap .dvr-paneel-lijnen label:hover,
+.dvr-kaart-wrap .dvr-paneel-lijnen label:has(.laag-toggle:checked) {
+    color: var(--dot, #2f6e95);
+    opacity: 1;
+}
+
+.dvr-kaart-wrap .dvr-paneel-lijnen label:has(.laag-toggle:checked) {
+    text-decoration-color: var(--dot, #2f6e95);
+}
+
+/* Bolletje uit: licht getint i.p.v. leeg, zodat de kleur altijd te zien is */
+.dvr-kaart-wrap .laag-toggle {
+    background: color-mix(in srgb, var(--dot, #2f6e95) 20%, transparent);
+}
+
+.dvr-kaart-wrap .laag-toggle:checked {
+    background: var(--dot, #2f6e95);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, #2f6e95) 25%, transparent);
+}

@@ -17,7 +17,7 @@ $dvr_index    = (int) array_search( $dvr_id, $dvr_ids, true );
 $dvr_totaal   = count( $dvr_haltes );
 $dvr_vorige   = $dvr_haltes[ $dvr_index - 1 ] ?? null;
 $dvr_volgende = $dvr_haltes[ $dvr_index + 1 ] ?? null;
-$dvr_kleur    = ( $dvr_laag ? get_term_meta( $dvr_laag->term_id, 'kleur', true ) : '' ) ?: '#2f6e95';
+$dvr_kleur    = droomvrouwroute_lijn_kleur( $dvr_laag );
 
 $dvr_subthema     = get_post_meta( $dvr_id, 'subthema', true );
 $dvr_beschrijving = get_post_meta( $dvr_id, 'beschrijving', true );
@@ -25,10 +25,10 @@ $dvr_social       = get_post_meta( $dvr_id, 'social_link', true );
 $dvr_beelden      = droomvrouwroute_halte_afbeeldingen( $dvr_id );
 $dvr_aantal       = count( $dvr_beelden );
 
-// Bij veel haltes alleen een venster rond de huidige halte tonen (max. 7),
-// anders passen de bolletjes niet op één regel.
-$dvr_venster_start = max( 0, min( $dvr_index - 3, $dvr_totaal - 7 ) );
-$dvr_venster       = array_slice( $dvr_haltes, $dvr_venster_start, 7, true );
+// Maximaal 3 haltes op de lijn: de vorige, deze en de volgende
+// (aan het begin/eind van de lijn de eerste/laatste drie).
+$dvr_venster_start = max( 0, min( $dvr_index - 1, $dvr_totaal - 3 ) );
+$dvr_venster       = array_slice( $dvr_haltes, $dvr_venster_start, 3, true );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -50,7 +50,7 @@ $dvr_venster       = array_slice( $dvr_haltes, $dvr_venster_start, 7, true );
             <?php if ( $dvr_laag ) : ?>
                 <div class="line-head">
                     <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <p class="font-sans text-lg font-bold tracking-[0.2em] text-ink lg:text-xl">
+                        <p class="dvr-lijn-naam font-sans text-lg font-bold tracking-[0.2em] text-ink lg:text-xl">
                             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="underline-offset-[6px] hover:underline"><?php echo esc_html( $dvr_laag->name ); ?></a>
                         </p>
                         <p class="italic text-muted"><?php printf( '%d haltes', $dvr_totaal ); ?></p>
@@ -63,7 +63,7 @@ $dvr_venster       = array_slice( $dvr_haltes, $dvr_venster_start, 7, true );
                         <?php foreach ( $dvr_venster as $dvr_nr => $dvr_halte ) :
                             $dvr_actief = (int) $dvr_halte->ID === $dvr_id;
                             ?>
-                            <li class="<?php echo abs( $dvr_nr - $dvr_index ) >= 3 ? 'dvr-halte-ver' : ''; ?>">
+                            <li>
                                 <a href="<?php echo esc_url( get_permalink( $dvr_halte ) ); ?>" class="block rounded-full"<?php echo $dvr_actief ? ' aria-current="page"' : ''; ?>>
                                     <?php echo droomvrouwroute_halte_marker( $dvr_nr + 1, $dvr_actief, 'size-11 lg:size-14' ); ?>
                                     <span class="sr-only"><?php printf( 'Halte %1$d van %2$d: %3$s', $dvr_nr + 1, $dvr_totaal, esc_html( get_the_title( $dvr_halte ) ) ); ?></span>

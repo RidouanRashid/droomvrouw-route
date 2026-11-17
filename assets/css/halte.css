@@ -37,10 +37,46 @@
     }
 }
 
-/* Smal scherm: 5 in plaats van 7 haltes op de lijn, anders vallen de
-   buitenste bolletjes buiten beeld. */
-@media (max-width: 479px) {
-    .dvr-halte-ver {
-        display: none;
-    }
+/* ========================================
+   Kleur van de lijn terug in de haltepagina
+   (--line = kleur van de lijn, gezet op <main>)
+   ======================================== */
+
+.dvr-lijn-naam,
+.dvr-lijn-naam a {
+    color: var(--line);
+}
+
+/* Bolletjes: rand en cijfer in de lijnkleur, licht getint vlak;
+   de huidige halte helemaal in de lijnkleur. */
+.dv-marker:not(.is-active) {
+    --marker-ink: var(--line);
+    --marker-fill: color-mix(in srgb, var(--line) 14%, #f4ecc8);
+}
+
+a:hover .dv-marker:not(.is-active) {
+    --marker-fill: color-mix(in srgb, var(--line) 28%, #f4ecc8);
+}
+
+.dv-marker.is-active svg {
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--line) 45%, transparent));
+}
+
+/* Lijn iets dikker zodat de kleur goed te zien is */
+.line-drawn .journey-line {
+    height: 1rem;
+}
+
+/* Vorige/volgende en "terug naar de kaart" in de lijnkleur */
+main .read-more {
+    color: var(--line);
+}
+
+main nav[aria-label="Andere haltes"] {
+    border-top: 3px solid var(--line);
+}
+
+main nav[aria-label="Andere haltes"] a:hover .text-ink,
+main nav[aria-label="Andere haltes"] a:focus-visible .text-ink {
+    color: var(--line);
 }

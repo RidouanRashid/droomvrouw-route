@@ -74,10 +74,12 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
     $kaart_lagen  = get_terms( array( 'taxonomy' => 'laag', 'hide_empty' => false ) );
     if ( ! is_wp_error( $kaart_lagen ) ) {
         foreach ( $kaart_lagen as $kaart_laag ) {
-            $kleur = sanitize_hex_color( (string) get_term_meta( $kaart_laag->term_id, 'kleur', true ) );
-            if ( $kleur ) {
-                $lijn_kleuren .= sprintf( '.laag-toggle[data-laag="%s"]{--dot:%s}', esc_attr( $kaart_laag->slug ), $kleur );
-            }
+            $kleur = droomvrouwroute_lijn_kleur( $kaart_laag );
+            $lijn_kleuren .= sprintf(
+                '.laag-toggle[data-laag="%1$s"],.dvr-paneel-lijnen label:has(.laag-toggle[data-laag="%1$s"]){--dot:%2$s}',
+                esc_attr( $kaart_laag->slug ),
+                $kleur
+            );
         }
     }
     if ( $lijn_kleuren ) {
@@ -204,6 +206,27 @@ function droomvrouwroute_is_lichte_kleur( $hex ) {
     }
     list( $r, $g, $b ) = array_map( 'hexdec', str_split( $hex, 2 ) );
     return ( 0.2126 * $r + 0.7152 * $g + 0.0722 * $b ) / 255 > 0.8;
+}
+
+/**
+ * Kleur van een lijn (laag) uit het CMS. Is die kleur grijs/kleurloos (zoals
+ * bij de Basisroute), dan de rode kleur van de puntjes op de kaart, zodat er
+ * in het menu en op de haltepagina altijd echt kleur te zien is.
+ */
+function droomvrouwroute_lijn_kleur( $laag ) {
+    $kleur = $laag ? sanitize_hex_color( (string) get_term_meta( $laag->term_id, 'kleur', true ) ) : '';
+    if ( ! $kleur ) {
+        return '#a13d2b';
+    }
+    $hex = ltrim( $kleur, '#' );
+    if ( 3 === strlen( $hex ) ) {
+        $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    }
+    $rgb = array_map( 'hexdec', str_split( $hex, 2 ) );
+    if ( ( max( $rgb ) - min( $rgb ) ) / 255 < 0.15 ) {
+        return '#a13d2b';
+    }
+    return $kleur;
 }
 
 /**
