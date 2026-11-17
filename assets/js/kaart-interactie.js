@@ -5,6 +5,7 @@
  *    ook niet met het toetsenbord naar de puntjes tabben (inert).
  * 2. Op smalle schermen (≤ 700px) staan "De lijnen" en "Menu" achter een
  *    hamburgerknop, net als op de haltepagina (Mitchells menu.js).
+ * 3. Bij het openen van de kaart staat de blauwe lijn ook aan.
  */
 ( function () {
     'use strict';
@@ -36,6 +37,17 @@
             }
         }
         new MutationObserver( slot ).observe( document.body, { attributes: true, attributeFilter: [ 'class' ] } );
+
+        /* ---- Bij het openen van de pagina staat ook de blauwe lijn aan ---- */
+        wrap.querySelectorAll( '.laag-toggle' ).forEach( function ( toggle ) {
+            var label = toggle.closest( 'label' );
+            var naam = ( label ? label.textContent : '' ).trim().toLowerCase();
+            var isBlauw = 'blauw' === toggle.getAttribute( 'data-laag' ) || 'blauw' === naam;
+            if ( isBlauw && ! toggle.checked ) {
+                toggle.checked = true;
+                toggle.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+            }
+        } );
 
         /* ---- 2. Hamburgermenu op smalle schermen ---- */
         if ( ! groep ) {

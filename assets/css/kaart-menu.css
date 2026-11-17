@@ -364,14 +364,17 @@ body.dvr-overlay-open .dvr-tooltip {
     text-decoration-color: #050333;
 }
 
-/* Bolletje uit: licht getint i.p.v. leeg, zodat de kleur altijd te zien is */
+/* Bolletje: rand neutraal (niet gekleurd), vlak in de kleur van de lijn.
+   Uit = lichter vlak, aan = vol. */
 .dvr-kaart-wrap .laag-toggle {
-    background: color-mix(in srgb, var(--dot, #2f6e95) 20%, transparent);
+    border: 1px solid rgba(107, 102, 85, 0.6);
+    background: color-mix(in srgb, var(--dot, #2f6e95) 35%, #f4ecc8);
+    box-shadow: none;
 }
 
 .dvr-kaart-wrap .laag-toggle:checked {
     background: var(--dot, #2f6e95);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, #2f6e95) 25%, transparent);
+    box-shadow: none;
 }
 
 /* ========================================
