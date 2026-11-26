@@ -8,8 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function droomvrouwroute_kaart_assets() {
-    wp_enqueue_style( 'dvr-kaart', DVR_KAART_URL . 'assets/css/plattegrond.css', array(), '1.0' );
-    wp_enqueue_script( 'dvr-kaart', DVR_KAART_URL . 'assets/js/plattegrond.js', array(), '1.0', true );
+    // Versie = tijdstip van de laatste wijziging, zodat browsers na een
+    // aanpassing meteen de nieuwe CSS/JS ophalen.
+    $map = plugin_dir_path( dirname( __FILE__ ) );
+    wp_enqueue_style( 'dvr-kaart', DVR_KAART_URL . 'assets/css/plattegrond.css', array(), filemtime( $map . 'assets/css/plattegrond.css' ) );
+    wp_enqueue_script( 'dvr-kaart', DVR_KAART_URL . 'assets/js/plattegrond.js', array(), filemtime( $map . 'assets/js/plattegrond.js' ), true );
 }
 
 /**
@@ -168,6 +171,7 @@ function droomvrouwroute_kaart_shortcode() {
                     $eerste_laag   = ! empty( $lagen ) ? $lagen[0]->slug : '';
                     $is_actief     = in_array( $eerste_laag, $punt_lagen, true );
                     $is_basisroute = in_array( 'basisroute', $punt_lagen, true );
+                    $is_nieuw      = 'nieuw' === get_post_meta( $id, 'station_type', true );
 
                     if ( ! $is_basisroute ) :
                         // Tekst van een lijn (groen/rood/blauw) staat al in de
@@ -194,7 +198,7 @@ function droomvrouwroute_kaart_shortcode() {
                     ?>
                     <a
                         href="<?php echo esc_url( get_permalink( $id ) ); ?>"
-                        class="infopunt-marker <?php echo $is_actief ? 'is-actief' : ''; ?>"
+                        class="infopunt-marker<?php echo $is_actief ? ' is-actief' : ''; ?><?php echo $is_nieuw ? ' is-nieuw' : ''; ?>"
                         data-laag="<?php echo esc_attr( implode( ' ', $punt_lagen ) ); ?>"
                         style="left: <?php echo esc_attr( $x ); ?>%; top: <?php echo esc_attr( $y ); ?>%;"
                         aria-label="<?php the_title_attribute(); ?>"
@@ -205,6 +209,29 @@ function droomvrouwroute_kaart_shortcode() {
         </div>
 
         <div id="dvr-tooltip" class="dvr-tooltip" hidden></div>
+
+        <?php
+        // Legenda: op brede schermen in de open ruimte links, op smalle
+        // schermen achter een icoontje rechtsonder.
+        $legenda = '<ul class="dvr-legenda-lijst">'
+            . '<li><span class="dvr-legenda-symbool dvr-legenda-symbool--vast" aria-hidden="true"></span>Vast station</li>'
+            . '<li><span class="dvr-legenda-symbool dvr-legenda-symbool--nieuw" aria-hidden="true"></span>Nieuw station</li>'
+            . '</ul>';
+        ?>
+        <aside class="dvr-legenda" aria-labelledby="dvr-legenda-titel">
+            <p class="dvr-legenda-titel" id="dvr-legenda-titel">Legenda</p>
+            <?php echo $legenda; // phpcs:ignore -- vaste HTML hierboven ?>
+        </aside>
+
+        <details class="dvr-legenda-knop">
+            <summary aria-label="Legenda">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="9" cy="10" r="4" fill="currentColor"/><path d="M9 19.5l4.5 7.5h-9z" fill="currentColor"/><path d="M17 10.5c3.2-.3 6.6.2 10-.2M17 23.8c3.4.2 6.5-.3 10 .1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+            </summary>
+            <div class="dvr-legenda-popup">
+                <p class="dvr-legenda-titel">Legenda</p>
+                <?php echo $legenda; // phpcs:ignore -- vaste HTML hierboven ?>
+            </div>
+        </details>
 
     </div>
     <?php

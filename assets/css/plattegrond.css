@@ -117,7 +117,7 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     flex-direction: column;
     align-items: flex-end;
     gap: 0.35rem;
-    font-family: Georgia, serif;
+    font-family: var(--dvr-serif, "Literata", Georgia, serif);
     color: var(--dvr-navy, #0c0940);
 }
 
@@ -140,10 +140,10 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
 .dvr-paneel-lijnen summary,
 .dvr-paneel-lijnen ul,
 .dvr-paneel-lijnen label {
-    font-family: 'Trebuchet MS', 'Trebuchet MS Bold', sans-serif;
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: #050333;
+    color: var(--color-ink, #050333);
 }
 
 .dvr-paneel-menu summary,
@@ -264,13 +264,17 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     pointer-events: none;
 }
 
+.basis-kaart {
+    opacity: var(--dvr-kaart-dekking, 0.6);
+}
+
 .laag-overlay {
     opacity: 0;
     transition: opacity 0.3s ease;
 }
 
 .laag-overlay.is-actief {
-    opacity: 1;
+    opacity: var(--dvr-route-dekking, 0.7);
 }
 
 /* ---- Infopunt-markers ---- */
@@ -330,6 +334,21 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     border-radius: 62% 38% 55% 45% / 40% 60% 40% 60%;
 }
 
+/* Nieuw station: driehoek i.p.v. bolletje (veld "Soort station"). */
+.infopunt-marker.is-nieuw::after {
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    box-shadow: none;
+    transform: scale(1.35);
+}
+
+.infopunt-marker.is-nieuw:hover::after,
+.infopunt-marker.is-nieuw:focus-visible::after {
+    border-radius: 0;
+    transform: scale(1.7);
+}
+
 .infopunt-marker:hover::before,
 .infopunt-marker:focus-visible::before {
     opacity: 1;
@@ -380,8 +399,8 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     box-shadow: none;
     border-radius: 0;
     padding: 0;
-    color: #050333;
-    font-family: 'Trebuchet MS', 'Trebuchet MS Bold', sans-serif;
+    color: var(--color-ink, #050333);
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-weight: 700;
     font-size: 0.75rem;
     letter-spacing: 0.333em;
@@ -430,5 +449,110 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     .infopunt-marker {
         width: 3rem;
         height: 3rem;
+    }
+}
+
+/* ---- Legenda ---- */
+/* Breed scherm: in de open ruimte links, boven het zoekveld.
+   Smal scherm: alleen een icoontje rechtsonder dat de legenda opent. */
+
+.dvr-legenda,
+.dvr-legenda-popup {
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-ink, #050333);
+}
+
+.dvr-legenda {
+    position: absolute;
+    left: 2.5rem;
+    bottom: 6.5rem;
+    z-index: 20;
+}
+
+.dvr-legenda-titel {
+    margin: 0 0 0.6rem;
+    font-size: 1.1rem;
+}
+
+.dvr-legenda-lijst {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-muted, #6b6655);
+}
+
+.dvr-legenda-lijst li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.dvr-legenda-symbool {
+    flex-shrink: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    background: var(--dvr-inkt, #a13d2b);
+}
+
+.dvr-legenda-symbool--vast {
+    border-radius: 50%;
+}
+
+.dvr-legenda-symbool--nieuw {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.dvr-legenda-knop {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .dvr-legenda {
+        display: none;
+    }
+
+    .dvr-legenda-knop {
+        display: block;
+        position: absolute;
+        right: 1.5rem;
+        bottom: 1.5rem;
+        z-index: 25;
+    }
+
+    .dvr-legenda-knop summary {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background: var(--color-paper, #f4ecc8);
+        color: var(--color-ink, #050333);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .dvr-legenda-knop summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .dvr-legenda-knop summary svg {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    .dvr-legenda-popup {
+        position: absolute;
+        right: 0;
+        bottom: 3.75rem;
+        min-width: 13rem;
+        padding: 1rem 1.25rem;
+        background: var(--color-paper, #f4ecc8);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     }
 }

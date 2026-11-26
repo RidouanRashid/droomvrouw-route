@@ -71,6 +71,19 @@ function droomvrouwroute_registreer_velden() {
                 'instructions'  => 'Verticale positie van dit punt op de plattegrond, als percentage (0 = boven, 100 = onder).',
             ),
             array(
+                'key'           => 'field_infopunt_station_type',
+                'label'         => 'Soort station',
+                'name'          => 'station_type',
+                'type'          => 'radio',
+                'choices'       => array(
+                    'vast'  => 'Vast station (bolletje)',
+                    'nieuw' => 'Nieuw station (driehoek)',
+                ),
+                'default_value' => 'vast',
+                'layout'        => 'horizontal',
+                'instructions'  => 'Bepaalt de vorm van het puntje op de kaart.',
+            ),
+            array(
                 'key'          => 'field_infopunt_social_link',
                 'label'        => 'Instagram/Facebook-link (optioneel)',
                 'name'         => 'social_link',
