@@ -15,18 +15,33 @@ add_action( 'wp_head', function () {
 	echo "<script>document.documentElement.classList.add('js')</script>\n";
 }, 0 );
 
+// De route-stijl (Tailwind) alleen op de routepagina's laden, zodat de
+// kaartpagina's van de plugin er geen last van hebben.
+function dv_is_route_page(): bool {
+	return is_tax( 'dv_line' ) || is_singular( 'dv_location' ) || is_post_type_archive( 'dv_location' );
+}
+
 add_action( 'wp_enqueue_scripts', function () {
+	if ( ! dv_is_route_page() ) {
+		return;
+	}
+
 	$dir = get_template_directory();
 	$uri = get_template_directory_uri();
 
 	wp_enqueue_style( 'droomvrouw', "$uri/assets/dist/main.css", [], filemtime( "$dir/assets/dist/main.css" ) );
 
 	wp_enqueue_script_module( 'droomvrouw-menu', "$uri/assets/js/menu.js", [], filemtime( "$dir/assets/js/menu.js" ) );
-
-	if ( is_tax( 'dv_line' ) || is_singular( 'dv_location' ) ) {
-		wp_enqueue_script_module( 'droomvrouw-carousel', "$uri/assets/js/carousel.js", [], filemtime( "$dir/assets/js/carousel.js" ) );
-	}
+	wp_enqueue_script_module( 'droomvrouw-carousel', "$uri/assets/js/carousel.js", [], filemtime( "$dir/assets/js/carousel.js" ) );
 } );
+
+// De algemene thema-stylesheet (style.css, voor de kaart) niet op de
+// routepagina's: die heeft eigen kop- en voetregels die hier botsen.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( dv_is_route_page() ) {
+		wp_dequeue_style( 'droomvrouwroute-style' );
+	}
+}, 20 );
 
 add_action( 'wp_head', function () {
 	$uri = get_template_directory_uri();

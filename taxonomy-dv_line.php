@@ -3,10 +3,10 @@ $dv_term     = get_queried_object();
 $dv_stops    = $GLOBALS['wp_query']->posts;
 $dv_vertical = 'vertical' === dv_mod( 'line_layout' );
 
-get_header();
+get_header( 'route' );
 ?>
 
-<main id="main" <?php echo dv_line_attributes( $dv_term, 'relative isolate overflow-x-clip pt-10 lg:pt-12' ); ?>>
+<main id="main" <?php echo dv_line_attributes( $dv_term, 'relative isolate z-40 overflow-x-clip pt-10 lg:pt-2' ); ?>>
 	<?php get_template_part( 'template-parts/route-wash' ); ?>
 
 	<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
@@ -28,4 +28,4 @@ get_header();
 	</div>
 </main>
 
-<?php get_footer(); ?>
+<?php get_footer( 'route' ); ?>

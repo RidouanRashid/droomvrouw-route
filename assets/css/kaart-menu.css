@@ -3,7 +3,7 @@
    (zelfde als de kop van de haltepagina, header.php uit de projecten-merge).
    Overschrijft de titel en "De lijnen"/"Menu" uit de kaart-plugin
    (plattegrond.css). Het menu blijft in het lettertype van de kaart:
-   Trebuchet MS Bold met 0.2em letterafstand.
+   Verdana Bold met 0.14em letterafstand, net als op de routepagina's.
    ======================================== */
 
 /* ---- Titel linksboven ---- */
@@ -12,16 +12,12 @@
     top: 0.8em;
     font-family: Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif;
     font-weight: 700;
-    font-size: 1.875rem; /* 25% groter dan de haltepagina (1.5rem) */
+    /* Logo ongeveer 1/5 van de schermbreedte ("Droom" is het breedste woord). */
+    font-size: var(--dvr-logo-size, clamp(1.75rem, 5.4vw, 6.5rem));
     line-height: 1.15;
     letter-spacing: 0.04em;
-    color: #1a2c3d;
-}
-
-@media (min-width: 64rem) {
-    .dvr-kaart-wrap .dvr-titel {
-        font-size: 2.625rem; /* 25% groter dan 2.1rem */
-    }
+    color: var(--color-logo, #1a2c3d);
+    /* Het logo hoort bij de achtergrond: de kaart en de rest liggen erover. */
 }
 
 /* ---- "De lijnen" + "Menu" rechtsboven ---- */
@@ -46,9 +42,9 @@
 .dvr-kaart-wrap .dvr-paneel ul,
 .dvr-kaart-wrap .dvr-paneel a,
 .dvr-kaart-wrap .dvr-paneel label {
-    font-family: 'Trebuchet MS', 'Trebuchet MS Bold', sans-serif;
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.14em;
 }
 
 .dvr-kaart-wrap .dvr-paneel summary {
@@ -63,11 +59,11 @@
 }
 
 .dvr-kaart-wrap .dvr-paneel-lijnen summary {
-    color: #050333;
+    color: var(--color-ink, #050333);
 }
 
 .dvr-kaart-wrap .dvr-paneel-menu summary {
-    color: #6b6655;
+    color: var(--color-muted, #6b6655);
 }
 
 .dvr-kaart-wrap .dvr-paneel ul {
@@ -75,25 +71,25 @@
     gap: 0.5rem;
     font-size: 1.05rem;
     line-height: 1.5;
-    color: #6b6655;
+    color: var(--color-muted, #6b6655);
 }
 
 .dvr-kaart-wrap .dvr-paneel-menu a,
 .dvr-kaart-wrap .dvr-paneel-lijnen label {
-    color: #6b6655;
+    color: var(--color-muted, #6b6655);
     text-decoration: none;
 }
 
 .dvr-kaart-wrap .dvr-paneel-menu a:hover,
 .dvr-kaart-wrap .dvr-paneel-menu a:focus-visible,
 .dvr-kaart-wrap .dvr-paneel-lijnen label:hover {
-    color: #050333;
+    color: var(--color-ink, #050333);
     text-decoration: none;
 }
 
 /* Aangevinkte lijn: donker en onderstreept, zoals de actieve lijn in Mitchells menu */
 .dvr-kaart-wrap .dvr-paneel-lijnen label:has(.laag-toggle:checked) {
-    color: #050333;
+    color: var(--color-ink, #050333);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 7px;
@@ -119,7 +115,7 @@
 }
 
 .dvr-kaart-wrap .laag-toggle:focus-visible {
-    outline: 3px solid #050333;
+    outline: 3px solid var(--color-ink, #050333);
     outline-offset: 3px;
 }
 
@@ -255,7 +251,7 @@ body.dvr-overlay-open .dvr-tooltip {
         padding: 0;
         border: 0;
         background: transparent;
-        color: #050333;
+        color: var(--color-ink, #050333);
         cursor: pointer;
     }
 
@@ -297,7 +293,7 @@ body.dvr-overlay-open .dvr-tooltip {
         max-width: none;
         padding: 12.5rem 1.5rem 3rem;
         overflow-y: auto;
-        background: #f4ecc8 url("../img/wash.webp") no-repeat left top / 16rem auto;
+        background: var(--color-paper, #f4ecc8) url("../img/wash.webp") no-repeat left top / 16rem auto;
     }
 
     .dvr-kaart-wrap .dvr-paneel-groep.is-open .dvr-paneel {
@@ -324,7 +320,7 @@ body.dvr-overlay-open .dvr-tooltip {
         justify-content: space-between;
         gap: 0.75rem;
         padding: 0.9rem 0;
-        border-bottom: 1px solid #d5cfaf;
+        border-bottom: 1px solid var(--color-rule, #d5cfaf);
     }
 
     /* Bolletje rechts van de lijnnaam, net als in Mitchells menu */
@@ -356,20 +352,27 @@ body.dvr-overlay-open .dvr-tooltip {
 .dvr-kaart-wrap .dvr-paneel-lijnen label,
 .dvr-kaart-wrap .dvr-paneel-lijnen label:hover,
 .dvr-kaart-wrap .dvr-paneel-lijnen label:has(.laag-toggle:checked) {
-    color: #050333;
+    color: var(--color-ink, #050333);
     opacity: 1;
 }
 
 .dvr-kaart-wrap .dvr-paneel-lijnen label:has(.laag-toggle:checked) {
-    text-decoration-color: #050333;
+    text-decoration-color: var(--color-ink, #050333);
 }
 
 /* Bolletje: rand neutraal (niet gekleurd), vlak in de kleur van de lijn.
    Uit = lichter vlak, aan = vol. */
+/* Geen rand en geen menging met de (gele) papierkleur: uit = dezelfde
+   kleur, maar doorschijnend. */
 .dvr-kaart-wrap .laag-toggle {
-    border: 1px solid rgba(107, 102, 85, 0.6);
-    background: color-mix(in srgb, var(--dot, #2f6e95) 35%, #f4ecc8);
+    border: 0;
+    background: var(--dot, #2f6e95);
+    opacity: 0.35;
     box-shadow: none;
+}
+
+.dvr-kaart-wrap .laag-toggle:checked {
+    opacity: 1;
 }
 
 .dvr-kaart-wrap .laag-toggle:checked {
@@ -383,7 +386,7 @@ body.dvr-overlay-open .dvr-tooltip {
 
 .dvr-kaart-wrap .dvr-tooltip {
     font-size: 1.05rem;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.14em;
     text-shadow: 0 0 4px #f4ecc8, 0 0 8px #f4ecc8;
 }
 

@@ -41,7 +41,7 @@ $dvr_venster       = array_slice( $dvr_haltes, $dvr_venster_start, 3, true );
 
 <?php get_template_part( 'template-parts/halte-kop', null, array( 'laag' => $dvr_laag ) ); ?>
 
-<main id="main" class="relative isolate overflow-x-clip pt-10 lg:pt-12 line-drawn<?php echo droomvrouwroute_is_lichte_kleur( $dvr_kleur ) ? ' is-light-line' : ''; ?>" style="--line: <?php echo esc_attr( $dvr_kleur ); ?>">
+<main id="main" class="relative isolate z-40 overflow-x-clip pt-10 lg:pt-2 line-drawn<?php echo droomvrouwroute_is_lichte_kleur( $dvr_kleur ) ? ' is-light-line' : ''; ?>" style="--line: <?php echo esc_attr( $dvr_kleur ); ?>">
     <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/route-wash.webp' ); ?>" alt="" width="780" height="796" loading="lazy" decoding="async" class="pointer-events-none absolute -right-24 top-24 -z-10 w-[min(110vw,52rem)] select-none opacity-20 lg:-right-10 lg:top-40">
 
     <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
@@ -53,7 +53,6 @@ $dvr_venster       = array_slice( $dvr_haltes, $dvr_venster_start, 3, true );
                         <p class="dvr-lijn-naam font-sans text-lg font-bold tracking-[0.2em] text-ink lg:text-xl">
                             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="underline-offset-[6px] hover:underline"><?php echo esc_html( $dvr_laag->name ); ?></a>
                         </p>
-                        <p class="italic text-muted"><?php printf( '%d haltes', $dvr_totaal ); ?></p>
                     </div>
                 </div>
 

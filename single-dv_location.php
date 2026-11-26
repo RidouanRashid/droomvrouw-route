@@ -1,5 +1,5 @@
 <?php
-get_header();
+get_header( 'route' );
 the_post();
 
 $dv_post    = get_post();
@@ -13,7 +13,7 @@ $dv_next    = $dv_stops[ $dv_index + 1 ] ?? null;
 $dv_chapter = dv_book_chapter( $dv_post->ID );
 ?>
 
-<main id="main" <?php echo dv_line_attributes( $dv_term, 'relative isolate overflow-x-clip pt-10 lg:pt-12' ); ?>>
+<main id="main" <?php echo dv_line_attributes( $dv_term, 'relative isolate z-40 overflow-x-clip pt-10 lg:pt-2' ); ?>>
 	<?php get_template_part( 'template-parts/route-wash' ); ?>
 
 	<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
@@ -82,4 +82,4 @@ $dv_chapter = dv_book_chapter( $dv_post->ID );
 	</div>
 </main>
 
-<?php get_footer(); ?>
+<?php get_footer( 'route' ); ?>

@@ -39,10 +39,14 @@
 
 @layer base {
   :root {
-    --logo-size: 1.5rem;
+    /* Logo ongeveer 1/5 van de schermbreedte, net als op de kaart. Het
+       logo hoort bij de achtergrond: de kop is daarom niet zo hoog als het
+       logo (--header-size) en de inhoud valt er gewoon overheen. */
+    --logo-size: clamp(1.75rem, 5.4vw, 6.5rem);
+    --header-size: 1.5rem;
 
     @media (width >= 64rem) {
-      --logo-size: 2.1rem;
+      --header-size: 2.1rem;
     }
   }
 
@@ -104,7 +108,7 @@
 
     .nav-panel {
       @apply w-full;
-      margin-top: calc(var(--logo-size) * 4);
+      margin-top: calc(var(--header-size) * 4);
     }
 
     .js .nav-panel {
@@ -200,12 +204,13 @@
     outline-offset: 6px;
   }
 
+  /* Handgetekende pijltjes, zonder rondje eromheen. */
   .carousel-button {
-    @apply absolute top-[var(--arrow-top)] z-10 grid size-12 -translate-y-1/2 place-items-center text-ink sm:static sm:size-14 sm:translate-y-0 sm:rounded-full sm:border-2 sm:border-ink sm:hover:bg-ink sm:hover:text-paper;
+    @apply absolute top-[var(--arrow-top)] z-10 grid h-12 w-14 -translate-y-1/2 place-items-center text-ink transition-transform sm:static sm:translate-y-0 sm:hover:scale-110;
   }
 
   .carousel-button[aria-disabled="true"] {
-    @apply cursor-default opacity-30 sm:hover:bg-transparent sm:hover:text-ink;
+    @apply cursor-default opacity-30 sm:hover:scale-100;
   }
 
   .carousel-buttons:not(:has(> :not([hidden]))) {
@@ -269,6 +274,7 @@
 
 @media (width < 64rem) {
   .menu-open .site-header {
+    z-index: 50;
     position: fixed;
     inset-inline: 0;
     top: 0;

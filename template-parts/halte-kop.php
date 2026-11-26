@@ -13,8 +13,8 @@ $dvr_menu  = function_exists( 'droomvrouwroute_subpagina_menu' ) ? droomvrouwrou
 <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/wash.webp' ); ?>" alt="" width="820" height="594" decoding="async" class="pointer-events-none absolute left-0 top-0 -z-10 w-[calc(var(--logo-size)*10.5)] select-none">
 
 <header class="site-header relative z-30">
-    <div class="mx-auto flex min-h-[calc(var(--logo-size)*6.2)] max-w-7xl flex-wrap items-start justify-end gap-8 px-5 pt-8 sm:px-8 lg:flex-nowrap lg:px-16 lg:pt-16">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="dvr-logo absolute left-[0.75em] top-[0.8em] z-50 font-sans text-[length:var(--logo-size)] font-bold leading-[1.15] tracking-[0.04em] text-logo" rel="home">
+    <div class="mx-auto flex min-h-[calc(var(--header-size)*6.2)] max-w-7xl flex-wrap items-start justify-end gap-8 px-5 pt-8 sm:px-8 lg:flex-nowrap lg:px-16 lg:pt-16">
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="dvr-logo absolute left-[0.75em] top-[0.8em] z-0 font-sans text-[length:var(--logo-size)] font-bold leading-[1.15] tracking-[0.04em] text-logo" rel="home">
             <span aria-hidden="true">De<br>Droom<br>vrouw<br>route</span>
             <span class="sr-only">De Droomvrouwroute, terug naar de kaart</span>
         </a>

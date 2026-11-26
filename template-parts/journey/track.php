@@ -28,6 +28,6 @@ $dv_label = sprintf( __( 'Haltes op %s', 'droomvrouw' ), dv_line_title( $args['t
 		</div>
 		<span class="journey-line absolute left-full top-7 hidden w-[50vw] -translate-y-1/2 lg:block" aria-hidden="true"></span>
 
-		<?php get_template_part( 'template-parts/journey/carousel-buttons', null, [ 'prev' => __( 'Vorige halte', 'droomvrouw' ), 'next' => __( 'Volgende halte', 'droomvrouw' ) ] ); ?>
+		<?php get_template_part( 'template-parts/journey/carousel-buttons', null, [ 'prev' => __( 'Vorige halte', 'droomvrouw' ), 'next' => __( 'Volgende halte', 'droomvrouw' ), 'on_line' => true ] ); ?>
 	</div>
 </div>

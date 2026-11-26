@@ -20,7 +20,6 @@ $dv_chapter = dv_book_chapter( $dv_stop->ID );
 			] );
 		}
 		?>
-		<span class="counter lg:hidden" aria-hidden="true"><?php echo esc_html( "$dv_number / $dv_total" ); ?></span>
 	</figure>
 
 	<h2 class="mt-6 font-sans text-lg font-bold leading-snug tracking-[0.1em] text-ink">

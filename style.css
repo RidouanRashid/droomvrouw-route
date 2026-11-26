@@ -13,18 +13,43 @@
  * van de plattegrond zelf staat in de plugin "droomvrouwroute-kaart".
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+/* Lettertypes zoals op de routepagina's: Verdana (koppen, menu, logo)
+   en Literata (lopende tekst). */
+@font-face {
+    font-family: "Literata";
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("assets/fonts/literata-latin-wght-normal.woff2") format("woff2");
+}
 
+@font-face {
+    font-family: "Literata";
+    font-style: italic;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url("assets/fonts/literata-latin-wght-italic.woff2") format("woff2");
+}
+
+/* Kleuren zijn aan te passen via Weergave -> Customizer -> Kleuren
+   (inc/customizer.php zet dan dezelfde variabelen opnieuw). */
 :root {
-    --dvr-crème: #f4ecc9;
-    --dvr-navy: #0c0940;
+    --dvr-sans: Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif;
+    --dvr-serif: "Literata", Georgia, "Times New Roman", serif;
+    --color-paper: #f4ecc8;
+    --color-ink: #050333;
+    --color-body: #2c3747;
+    --color-muted: #6b6655;
+    --color-logo: #1a2c3d;
+    --dvr-crème: var(--color-paper);
+    --dvr-navy: var(--color-ink);
     --dvr-navy-zacht: #2b2e6f;
     --dvr-rand: #ddd2ad;
     --dvr-wit: #b9b3a1;
     --dvr-groen: #4a7c59;
     --dvr-rood: #b03a2e;
     --dvr-blauw: #2e5fb0;
-    --dvr-titel-font: 'Fredoka', 'Trebuchet MS', sans-serif;
+    --dvr-titel-font: var(--dvr-sans);
 }
 
 /* ========================================
@@ -36,7 +61,7 @@
 }
 
 body {
-    font-family: 'Georgia', 'Times New Roman', serif;
+    font-family: var(--dvr-serif);
     margin: 0;
     padding: 0;
     background-color: var(--dvr-crème);

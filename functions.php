@@ -8,6 +8,14 @@
  */
 
 /**
+ * De route: lijnen (dv_line) met haltes (dv_location), uit inc/ en
+ * template-parts/journey. Gebruikt header-route.php/footer-route.php.
+ */
+foreach ( [ 'setup', 'post-types', 'meta', 'meta-boxes', 'term-fields', 'customizer', 'template-tags', 'seed' ] as $droomvrouw_file ) {
+	require get_template_directory() . "/inc/{$droomvrouw_file}.php";
+}
+
+/**
  * Thema-basisinstellingen: hoofdmenu-locatie en featured images.
  */
 function droomvrouwroute_setup() {
@@ -46,7 +54,7 @@ add_filter( 'show_admin_bar', '__return_false' );
  * Laadt de algemene thema-stylesheet.
  */
 function droomvrouwroute_enqueue_assets() {
-    wp_enqueue_style( 'droomvrouwroute-style', get_stylesheet_uri(), array(), '1.0' );
+    wp_enqueue_style( 'droomvrouwroute-style', get_stylesheet_uri(), array(), filemtime( get_stylesheet_directory() . '/style.css' ) );
 }
 add_action( 'wp_enqueue_scripts', 'droomvrouwroute_enqueue_assets' );
 

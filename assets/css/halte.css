@@ -2,38 +2,31 @@
    HALTEPAGINA (single-infopunt.php)
    De vormgeving komt uit Mitchells stylesheet (assets/dist/main.css).
    Hier alleen het menu in het lettertype van de kaart:
-   Trebuchet MS Bold met 0.2em letterafstand.
+   Verdana Bold met 0.14em letterafstand, net als op de routepagina's.
    ======================================== */
 
 .nav-heading,
 .nav-list,
 .nav-list a {
-    font-family: 'Trebuchet MS', 'Trebuchet MS Bold', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.14em;
 }
 
 /* ========================================
    Kop gelijk aan de kaart (voorpagina), zie kaart-menu.css:
-   logo 25% groter en het menu vast op 3rem van de rechterrand.
+   logo even groot als op de kaart (--logo-size in main.css) en het menu
+   vast op 3rem van de rechterrand.
    ======================================== */
 
-.site-header .dvr-logo {
-    font-size: 1.875rem;
-}
 
 @media (min-width: 64rem) {
-    .site-header .dvr-logo {
-        font-size: 2.625rem;
-    }
-
     /* Niet meer binnen de gecentreerde container van 80rem, maar net als
        op de kaart 4rem van boven en 3rem van de rechterrand. */
     .site-header > div {
         max-width: none;
         padding-top: 4rem;
         padding-right: 3rem;
-        min-height: calc(2.625rem * 6.2);
     }
 }
 
@@ -51,11 +44,11 @@
    de huidige halte helemaal in de lijnkleur. */
 .dv-marker:not(.is-active) {
     --marker-ink: var(--line);
-    --marker-fill: color-mix(in srgb, var(--line) 14%, #f4ecc8);
+    --marker-fill: color-mix(in srgb, var(--line) 14%, var(--color-paper));
 }
 
 a:hover .dv-marker:not(.is-active) {
-    --marker-fill: color-mix(in srgb, var(--line) 28%, #f4ecc8);
+    --marker-fill: color-mix(in srgb, var(--line) 28%, var(--color-paper));
 }
 
 .dv-marker.is-active svg {
