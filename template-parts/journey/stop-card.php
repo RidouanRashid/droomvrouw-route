@@ -6,7 +6,7 @@ $dv_image   = dv_card_image_id( $dv_stop->ID );
 $dv_chapter = dv_book_chapter( $dv_stop->ID );
 ?>
 <article class="stop-card group relative">
-	<div class="relative z-10 mb-5 hidden lg:block">
+	<div class="relative z-10 mb-5 hidden -translate-x-1.5 lg:block">
 		<?php echo dv_marker( $dv_number, false, 'size-14' ); ?>
 	</div>
 

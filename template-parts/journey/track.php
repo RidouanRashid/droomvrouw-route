@@ -14,8 +14,8 @@ $dv_label = sprintf( __( 'Haltes op %s', 'droomvrouw' ), dv_line_title( $args['t
 	?>
 
 	<div class="relative @container [--arrow-top:calc((100cqw-6rem)/2)]">
-		<div class="carousel-track" role="region" aria-label="<?php echo esc_attr( $dv_label ); ?>" tabindex="0" data-carousel-track>
-			<div class="relative w-max min-w-full">
+		<div class="carousel-track lg:-ml-1.5 lg:scroll-pl-1.5" role="region" aria-label="<?php echo esc_attr( $dv_label ); ?>" tabindex="0" data-carousel-track>
+			<div class="relative w-max min-w-full lg:pl-1.5">
 				<span class="journey-line absolute left-7 right-0 top-7 hidden -translate-y-1/2 lg:block" aria-hidden="true"></span>
 				<ol class="flex sm:gap-8">
 					<?php foreach ( $dv_stops as $dv_index => $dv_stop ) : ?>
