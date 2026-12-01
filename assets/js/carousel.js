@@ -42,7 +42,14 @@ const initCarousel = (root) => {
       }
     });
     setDisabled(prev, track.scrollLeft <= 2);
-    setDisabled(next, track.scrollLeft >= maxScroll() - 2);
+    // Niets te scrollen: het pijltje naar rechts gaat door naar de volgende lijn.
+    const toNextLine = !scrollable && Boolean(next?.dataset.nextUrl);
+    setDisabled(next, !toNextLine && track.scrollLeft >= maxScroll() - 2);
+    if (next?.dataset.nextUrl) {
+      const label = next.querySelector('.sr-only');
+      label.dataset.original ??= label.textContent;
+      label.textContent = toNextLine ? next.dataset.nextLabel : label.dataset.original;
+    }
 
     const active = currentIndex();
     markers.forEach((marker) => {
@@ -57,6 +64,10 @@ const initCarousel = (root) => {
   };
 
   const step = (direction) => {
+    if (direction > 0 && maxScroll() <= 2 && next?.dataset.nextUrl) {
+      window.location.href = next.dataset.nextUrl;
+      return;
+    }
     if (direction > 0 && track.scrollLeft >= maxScroll() - 2) {
       return;
     }

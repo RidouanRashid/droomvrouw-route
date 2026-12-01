@@ -10,7 +10,7 @@ $dv_classes = 'carousel-buttons sm:mt-6 sm:flex sm:justify-end sm:gap-3' . ( ! e
 		<span class="-scale-x-100"><?php echo $dv_arrow; // phpcs:ignore -- vaste SVG ?></span>
 		<span class="sr-only"><?php echo esc_html( $args['prev'] ); ?></span>
 	</button>
-	<button type="button" class="carousel-button right-0" data-carousel-next hidden>
+	<button type="button" class="carousel-button right-0" data-carousel-next hidden<?php if ( ! empty( $args['next_url'] ) && ! is_wp_error( $args['next_url'] ) ) : ?> data-next-url="<?php echo esc_url( $args['next_url'] ); ?>" data-next-label="<?php echo esc_attr( sprintf( __( 'Naar %s', 'droomvrouw' ), $args['next_line'] ) ); ?>"<?php endif; ?>>
 		<?php echo $dv_arrow; // phpcs:ignore -- vaste SVG ?>
 		<span class="sr-only"><?php echo esc_html( $args['next'] ); ?></span>
 	</button>

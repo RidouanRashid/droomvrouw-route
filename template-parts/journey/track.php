@@ -2,6 +2,12 @@
 $dv_stops = $args['stops'];
 $dv_total = count( $dv_stops );
 $dv_label = sprintf( __( 'Haltes op %s', 'droomvrouw' ), dv_line_title( $args['term'] ) );
+
+// Volgende lijn (rondgaand), voor het pijltje als er niets te scrollen valt.
+$dv_lines     = dv_lines();
+$dv_line_ids  = wp_list_pluck( $dv_lines, 'term_id' );
+$dv_line_pos  = array_search( $args['term']->term_id, $dv_line_ids, true );
+$dv_next_line = ( false !== $dv_line_pos && count( $dv_lines ) > 1 ) ? $dv_lines[ ( $dv_line_pos + 1 ) % count( $dv_lines ) ] : null;
 ?>
 <div class="mt-6 lg:mt-8" data-carousel>
 	<?php
@@ -28,6 +34,6 @@ $dv_label = sprintf( __( 'Haltes op %s', 'droomvrouw' ), dv_line_title( $args['t
 		</div>
 		<span class="journey-line absolute left-full top-7 hidden w-[50vw] -translate-y-1/2 lg:block" aria-hidden="true"></span>
 
-		<?php get_template_part( 'template-parts/journey/carousel-buttons', null, [ 'prev' => __( 'Vorige halte', 'droomvrouw' ), 'next' => __( 'Volgende halte', 'droomvrouw' ), 'on_line' => true ] ); ?>
+		<?php get_template_part( 'template-parts/journey/carousel-buttons', null, [ 'prev' => __( 'Vorige halte', 'droomvrouw' ), 'next' => __( 'Volgende halte', 'droomvrouw' ), 'on_line' => true, 'next_url' => $dv_next_line ? get_term_link( $dv_next_line ) : '', 'next_line' => $dv_next_line ? dv_line_title( $dv_next_line ) : '' ] ); ?>
 	</div>
 </div>
