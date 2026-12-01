@@ -6,6 +6,8 @@ const initCarousel = (root) => {
   const prev = root.querySelector('[data-carousel-prev]');
   const next = root.querySelector('[data-carousel-next]');
   const markers = [...root.querySelectorAll('[data-carousel-goto]')];
+  // Pijltjes op de lijn blijven altijd staan, ook als er niets te scrollen valt.
+  const always = Boolean(root.querySelector('[data-carousel-always]'));
 
   if (!track || slides.length < 2) {
     return;
@@ -36,7 +38,7 @@ const initCarousel = (root) => {
     const scrollable = maxScroll() > 2;
     [prev, next].forEach((button) => {
       if (button) {
-        button.hidden = !scrollable;
+        button.hidden = !scrollable && !always;
       }
     });
     setDisabled(prev, track.scrollLeft <= 2);

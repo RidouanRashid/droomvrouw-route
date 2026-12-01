@@ -5,7 +5,7 @@ $dv_arrow = '<svg viewBox="0 0 48 24" class="h-6 w-12 overflow-visible" aria-hid
 $dv_classes = 'carousel-buttons sm:mt-6 sm:flex sm:justify-end sm:gap-3' . ( ! empty( $args['on_line'] ) ? ' lg:absolute lg:right-0 lg:top-7 lg:mt-0 lg:-translate-y-1/2 lg:bg-paper lg:pl-3' : '' );
 // on_line: op brede schermen staan de pijltjes op de lijn zelf, aan het eind.
 ?>
-<div class="<?php echo esc_attr( $dv_classes ); ?>">
+<div class="<?php echo esc_attr( $dv_classes ); ?>"<?php echo ! empty( $args['on_line'] ) ? ' data-carousel-always' : ''; ?>>
 	<button type="button" class="carousel-button left-0" data-carousel-prev hidden>
 		<span class="-scale-x-100"><?php echo $dv_arrow; // phpcs:ignore -- vaste SVG ?></span>
 		<span class="sr-only"><?php echo esc_html( $args['prev'] ); ?></span>
