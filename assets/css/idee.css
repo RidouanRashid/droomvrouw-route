@@ -6,7 +6,7 @@
 .dvr-ideeen-lijst {
     max-width: 32rem;
     margin: 0 auto;
-    font-family: Georgia, serif;
+    font-family: var(--dvr-serif, "Literata", Georgia, serif);
     color: var(--dvr-navy, #1a2340);
 }
 
@@ -68,7 +68,7 @@
 }
 
 .dvr-idee h3 {
-    font-family: var(--dvr-titel-font, 'Fredoka', sans-serif);
+    font-family: var(--dvr-titel-font, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     margin: 0 0 0.3rem;
 }
 

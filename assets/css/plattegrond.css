@@ -33,8 +33,8 @@
 /* ---- Titel linksboven ("De Droom vrouw route") ---- */
 /* Live tekst (geen foto) zodat lettergrootte/-gewicht apart van de vlek
    instelbaar is. Tussenin qua grootte tussen de oude 1.9vw en het ontwerp
-   (~5vw). Zelfde kopfont als de rest van het thema (Fredoka, al in 700
-   geladen via style.css). */
+   (~5vw). Zelfde kopfont als de rest van het thema (Verdana, net als
+   de rest van de site). */
 .dvr-titel {
     position: absolute;
     left: 4%;
@@ -42,7 +42,7 @@
     z-index: 2;
     display: flex;
     flex-direction: column;
-    font-family: var(--dvr-titel-font, 'Fredoka', 'Trebuchet MS', sans-serif);
+    font-family: var(--dvr-titel-font, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-weight: 700;
     font-size: clamp(32px, 3.4vw, 64px);
     line-height: 1.1;
@@ -92,7 +92,7 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     border: none;
     padding: 0;
     box-shadow: none;
-    font-family: var(--dvr-titel-font, 'Fredoka', sans-serif);
+    font-family: var(--dvr-titel-font, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     text-align: right;
 }
 

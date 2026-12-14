@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function droomvrouwroute_idee_assets() {
-    wp_enqueue_style( 'dvr-idee', DVR_KAART_URL . 'assets/css/idee.css', array(), '1.0' );
+    wp_enqueue_style( 'dvr-idee', DVR_KAART_URL . 'assets/css/idee.css', array(), filemtime( DVR_KAART_PATH . 'assets/css/idee.css' ) );
 }
 
 /**
