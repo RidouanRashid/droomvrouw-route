@@ -9,10 +9,18 @@
 ( function () {
     'use strict';
 
-    var data     = window.dvrOverlayData || {};
-    var menu     = Array.isArray( data.menu ) ? data.menu : [];
-    var restBase = data.restBase || '';
-    var homeUrl  = data.homeUrl || '/';
+    var data             = window.dvrOverlayData || {};
+    var menu             = Array.isArray( data.menu ) ? data.menu : [];
+    var infopunten       = Array.isArray( data.infopunten ) ? data.infopunten : [];
+    var restBase         = data.restBase || '';
+    var restBaseInfopunt = data.restBaseInfopunt || '';
+    var homeUrl          = data.homeUrl || '/';
+
+    /* Een informatiepunt krijgt een "slug" van de vorm "infopunt:123", zodat
+       het door dezelfde cache/geschiedenis/klik-logica hieronder kan als een
+       gewone subpagina (klantfeedback "Informatiepunten openklappen zoals
+       subpagina's"). */
+    var INFOPUNT_PREFIX = 'infopunt:';
 
     var overlay = document.getElementById( 'dvr-overlay' );
     var inhoud  = document.getElementById( 'dvr-overlay-inhoud' );
@@ -45,6 +53,15 @@
         }
         slugPerUrl[ normaliseer( item.url ) ] = item.slug;
         urlPerSlug[ item.slug ] = item.url;
+    } );
+
+    infopunten.forEach( function ( item ) {
+        if ( ! item.id || ! item.url ) {
+            return;
+        }
+        var slug = INFOPUNT_PREFIX + item.id;
+        slugPerUrl[ normaliseer( item.url ) ] = slug;
+        urlPerSlug[ slug ] = item.url;
     } );
 
     function vindSlug( href ) {
@@ -89,7 +106,11 @@
         if ( cache[ slug ] ) {
             return Promise.resolve( cache[ slug ] );
         }
-        return fetch( restBase + encodeURIComponent( slug ), { credentials: 'same-origin' } )
+        var isInfopunt = 0 === slug.indexOf( INFOPUNT_PREFIX );
+        var url = isInfopunt
+            ? restBaseInfopunt + encodeURIComponent( slug.slice( INFOPUNT_PREFIX.length ) )
+            : restBase + encodeURIComponent( slug );
+        return fetch( url, { credentials: 'same-origin' } )
             .then( function ( resp ) {
                 if ( ! resp.ok ) {
                     throw new Error( 'HTTP ' + resp.status );

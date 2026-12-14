@@ -13,8 +13,6 @@
  * van de plattegrond zelf staat in de plugin "droomvrouwroute-kaart".
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
-
 :root {
     --dvr-crème: #f4ecc9;
     --dvr-navy: #0c0940;
@@ -24,7 +22,12 @@
     --dvr-groen: #4a7c59;
     --dvr-rood: #b03a2e;
     --dvr-blauw: #2e5fb0;
-    --dvr-titel-font: 'Fredoka', 'Trebuchet MS', sans-serif;
+    /* Klantfeedback "overal hetzelfde lettertype": koppen in de lopende
+       tekst (bericht-titels, "Deel je idee", reacties) in hetzelfde
+       lettertype als de paginatitels elders op de site (kaart-logo,
+       haltepagina-titel, subpagina-titel in het overlay-kader), i.p.v. het
+       losse Fredoka dat hier eerder alleen voor deze koppen geladen werd. */
+    --dvr-titel-font: Verdana, 'DejaVu Sans', Geneva, Tahoma, sans-serif;
 }
 
 /* ========================================
@@ -36,7 +39,12 @@
 }
 
 body {
-    font-family: 'Georgia', 'Times New Roman', serif;
+    /* Zelfde lettertype als de lopende tekst op de haltepagina's
+       (assets/dist/main.css, --font-serif: Literata), zodat lopende tekst
+       overal hetzelfde is. De @font-face staat in
+       assets/css/subpagina-overlay.css, dat op elke paginasjabloon al
+       geladen wordt via droomvrouwroute_render_kaart_pagina(). */
+    font-family: 'Literata', 'Georgia', 'Times New Roman', serif;
     margin: 0;
     padding: 0;
     background-color: var(--dvr-crème);
@@ -179,6 +187,46 @@ img {
 
 .dvr-subpagina-cta a:hover {
     background: var(--dvr-navy-zacht, #2b2e6f);
+}
+
+/* ---- Informatiepunt in het overlay-kader (klik op een puntje op de kaart) ---- */
+
+.dvr-infopunt-foto {
+    display: block;
+    margin: 0 0 1.5rem;
+    cursor: zoom-in;
+}
+
+.dvr-infopunt-foto img {
+    width: 100%;
+    max-height: 22rem;
+    object-fit: cover;
+    border: 1px solid var(--dvr-rand);
+}
+
+.dvr-infopunt-subthema {
+    margin: -0.75rem 0 1.5rem;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.dvr-infopunt-navigatie {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--dvr-rand);
+    font-weight: 700;
+}
+
+.dvr-infopunt-navigatie a {
+    text-decoration: none;
+}
+
+.dvr-infopunt-navigatie a:hover {
+    text-decoration: underline;
 }
 
 /* ---- Galerij (Kunst) ---- */

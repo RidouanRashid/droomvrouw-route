@@ -12,7 +12,7 @@
     top: 0.8em;
     font-family: Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif;
     font-weight: 700;
-    font-size: 1.875rem; /* 25% groter dan de haltepagina (1.5rem) */
+    font-size: 3.5rem; /* klantfeedback: ca. 85% groter dan de vorige 1.875rem */
     line-height: 1.15;
     letter-spacing: 0.04em;
     color: #1a2c3d;
@@ -20,7 +20,7 @@
 
 @media (min-width: 64rem) {
     .dvr-kaart-wrap .dvr-titel {
-        font-size: 2.625rem; /* 25% groter dan 2.1rem */
+        font-size: 4.85rem; /* ca. 85% groter dan de vorige 2.625rem */
     }
 }
 

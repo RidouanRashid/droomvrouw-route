@@ -80,6 +80,14 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
                 esc_attr( $kaart_laag->slug ),
                 $kleur
             );
+            // Klantfeedback "Kleurverandering bij de puntjes": de puntjes op de
+            // kaart krijgen de kleur van hun eigen lijn i.p.v. allemaal
+            // dezelfde rode kleur (zie plattegrond.css, --dvr-punt-kleur).
+            $lijn_kleuren .= sprintf(
+                '.infopunt-marker[data-laag~="%1$s"],.infopunt-link[data-laag~="%1$s"]{--dvr-punt-kleur:%2$s}',
+                esc_attr( $kaart_laag->slug ),
+                $kleur
+            );
         }
     }
     if ( $lijn_kleuren ) {
@@ -107,12 +115,15 @@ function droomvrouwroute_render_kaart_pagina( $open_pagina_id = 0 ) {
         wp_enqueue_script( 'dvr-instagram-embed', 'https://www.instagram.com/embed.js', array(), null, true );
     }
 
-    $menu = function_exists( 'droomvrouwroute_subpagina_menu' ) ? droomvrouwroute_subpagina_menu() : array();
+    $menu       = function_exists( 'droomvrouwroute_subpagina_menu' ) ? droomvrouwroute_subpagina_menu() : array();
+    $infopunten = function_exists( 'droomvrouwroute_infopunt_overlay_lijst' ) ? droomvrouwroute_infopunt_overlay_lijst() : array();
     wp_localize_script( 'dvr-overlay', 'dvrOverlayData', array(
-        'restBase'  => esc_url_raw( rest_url( 'dvr/v1/subpagina/' ) ),
-        'homeUrl'   => esc_url_raw( home_url( '/' ) ),
-        'homeTitel' => 'De Droomvrouwroute',
-        'menu'      => $menu,
+        'restBase'         => esc_url_raw( rest_url( 'dvr/v1/subpagina/' ) ),
+        'restBaseInfopunt' => esc_url_raw( rest_url( 'dvr/v1/infopunt/' ) ),
+        'homeUrl'          => esc_url_raw( home_url( '/' ) ),
+        'homeTitel'        => 'De Droomvrouwroute',
+        'menu'             => $menu,
+        'infopunten'       => $infopunten,
     ) );
 
     $fragment = null;
@@ -182,13 +193,20 @@ add_action( 'wp_head', 'droomvrouwroute_halte_js_klasse', 0 );
 
 /**
  * Genummerd halte-bolletje, zoals dv_marker() uit de projecten-merge.
+ * Bolletje = vast droomstation, driehoekje = nieuw station (veld
+ * "type_station" op het informatiepunt) — zelfde onderscheid als de
+ * puntjes/legenda op de kaart (plattegrond.css).
  */
-function droomvrouwroute_halte_marker( $nummer, $actief = false, $klasse = 'size-12' ) {
-    $klassen = 'dv-marker dv-marker--circle relative inline-grid shrink-0 place-items-center ' . $klasse . ( $actief ? ' is-active' : '' );
-    $svg     = sprintf(
-        '<svg viewBox="0 0 48 48" class="size-full overflow-visible" focusable="false"><circle cx="24" cy="24" r="22" fill="var(--marker-fill, #f4ecc8)" stroke="var(--marker-stroke, var(--line, #2f6e95))" stroke-width="4" stroke-linejoin="round"/><text x="24" y="24" text-anchor="middle" dominant-baseline="central" font-family="Verdana, sans-serif" font-weight="700" font-size="15" fill="var(--marker-ink, #050333)">%d</text></svg>',
-        (int) $nummer
-    );
+function droomvrouwroute_halte_marker( $nummer, $actief = false, $klasse = 'size-12', $type_station = 'vast' ) {
+    $is_nieuw = 'nieuw' === $type_station;
+    $klassen  = 'dv-marker dv-marker--' . ( $is_nieuw ? 'triangle' : 'circle' ) . ' relative inline-grid shrink-0 place-items-center ' . $klasse . ( $actief ? ' is-active' : '' );
+    $fill     = 'fill="var(--marker-fill, #f4ecc8)"';
+    $stroke   = 'stroke="var(--marker-stroke, var(--line, #2f6e95))" stroke-width="4" stroke-linejoin="round"';
+    $tekst    = sprintf( '<text x="24" y="%d" text-anchor="middle" dominant-baseline="central" font-family="Verdana, sans-serif" font-weight="700" font-size="15" fill="var(--marker-ink, #050333)">%d</text>', $is_nieuw ? 30 : 24, (int) $nummer );
+    $vorm     = $is_nieuw
+        ? sprintf( '<path d="M24 4 L45 42 H3 Z" %s %s/>', $fill, $stroke )
+        : sprintf( '<circle cx="24" cy="24" r="22" %s %s/>', $fill, $stroke );
+    $svg      = sprintf( '<svg viewBox="0 0 48 48" class="size-full overflow-visible" focusable="false">%s%s</svg>', $vorm, $tekst );
     return sprintf( '<span class="%s" aria-hidden="true">%s</span>', esc_attr( $klassen ), $svg );
 }
 
