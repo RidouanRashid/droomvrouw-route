@@ -1,4 +1,4 @@
-<?php get_header(); ?>
+	<?php get_header(); ?>
 
 <main id="main" class="mx-auto max-w-7xl px-5 pt-12 sm:px-8 lg:px-16">
 	<div class="lg:ml-[24%] lg:max-w-2xl">

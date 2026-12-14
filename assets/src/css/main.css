@@ -148,7 +148,7 @@
   }
 
   .line-drawn.is-light-line .journey-line-v::after {
-    mask: url("../img/line-drawn-v.svg") repeat-y center top / 100% 15rem;
+    mask: url("../img/line-drawn-v.svg") repeFat-y center top / 100% 15rem;
   }
 
   .is-light-line .journey-line,
