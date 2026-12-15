@@ -91,6 +91,14 @@
     margin: 0 0 1.25rem;
 }
 
+/* Subkoppen in de subpagina-inhoud ("Instagram", "Oude website", enz.) in
+   hetzelfde lettertype als de rest van de titels op de site. */
+.dvr-overlay-inhoud h2 {
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
 .dvr-overlay-laden {
     font-style: italic;
     opacity: 0.75;
