@@ -256,22 +256,34 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     will-change: transform;
 }
 
-.basis-kaart,
-.laag-overlay {
+.basis-kaart {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     pointer-events: none;
-}
-
-.basis-kaart {
     /* Klantfeedback: de kaart zelf mag niet doorzichtig zijn. */
     opacity: var(--dvr-kaart-dekking, 1);
 }
 
+/* Lijn-overlay als CSS-mask i.p.v. <img>: de vorm komt uit de afbeelding
+   (alleen de lijn, transparante achtergrond), de kleur uit het CMS
+   (--dvr-lijn-kleur, per laag gezet in shortcode.php) — zo is de kleur van
+   een lijn aanpasbaar zonder de afbeelding opnieuw te hoeven tekenen. */
 .laag-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-color: var(--dvr-lijn-kleur, #2f6e95);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
     opacity: 0;
     transition: opacity 0.3s ease;
 }

@@ -150,11 +150,39 @@ document.addEventListener( 'DOMContentLoaded', function () {
     if ( zoekveld && resultatenLijst ) {
         var alleMarkers = Array.prototype.slice.call( schaal.querySelectorAll( '.infopunt-marker' ) );
 
-        /* Een zoekresultaat gaat rechtstreeks naar de pagina van dat
-           informatiepunt — geen zoom/pan meer nodig, want je verlaat de
-           kaart toch meteen. */
+        /* Klantfeedback: een zoekresultaat moet je op de kaart laten zien
+           i.p.v. naar een andere pagina te sturen. De kaart zoomt in en
+           centreert op het punt (en zet de bijbehorende laag aan als die
+           nog uit stond), en daarna triggert een normale klik op het
+           puntje — dat opent het overlay-kader, net als een directe klik
+           op de kaart zelf. */
         function springNaar( marker ) {
-            window.location.assign( marker.href );
+            resultatenLijst.hidden = true;
+
+            ( marker.getAttribute( 'data-laag' ) || '' ).split( ' ' ).forEach( function ( slug ) {
+                if ( ! slug ) {
+                    return;
+                }
+                var toggle = document.querySelector( '.laag-toggle[data-laag="' + slug + '"]' );
+                if ( toggle && ! toggle.checked ) {
+                    toggle.checked = true;
+                    toggle.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+                }
+            } );
+
+            var vensterRect = venster.getBoundingClientRect();
+            var markerRect = marker.getBoundingClientRect();
+            var middenX = markerRect.left + markerRect.width / 2 - vensterRect.left;
+            var middenY = markerRect.top + markerRect.height / 2 - vensterRect.top;
+            var doelSchaal = Math.max( stand.schaal, 2 );
+            var factor = doelSchaal / stand.schaal;
+            stand.x = vensterRect.width / 2 - ( middenX - stand.x ) * factor;
+            stand.y = vensterRect.height / 2 - ( middenY - stand.y ) * factor;
+            stand.schaal = doelSchaal;
+            begrenzen();
+            toepassen();
+
+            marker.click();
         }
 
         zoekveld.addEventListener( 'input', function () {

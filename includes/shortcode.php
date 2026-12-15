@@ -180,13 +180,24 @@ function droomvrouwroute_kaart_shortcode() {
                     if ( ! $overlay_url ) {
                         continue;
                     }
+                    // Klantfeedback "kleuren van de lijnen moeten aanpasbaar zijn":
+                    // de afbeelding bevat alleen de lijnvorm (transparante
+                    // achtergrond); als CSS-mask met background-color i.p.v.
+                    // een <img> komt de kleur nu echt uit het "Kleur"-veld
+                    // hiernaast, zonder dat de afbeelding opnieuw getekend
+                    // hoeft te worden.
+                    $lijn_kleur = sanitize_hex_color( (string) get_term_meta( $laag->term_id, 'kleur', true ) );
+                    if ( ! $lijn_kleur ) {
+                        $lijn_kleur = '#2f6e95';
+                    }
                     ?>
-                    <img
+                    <div
                         class="laag-overlay <?php echo 0 === $index ? 'is-actief' : ''; ?>"
                         data-laag="<?php echo esc_attr( $laag->slug ); ?>"
-                        src="<?php echo esc_url( $overlay_url ); ?>"
-                        alt="Route-lijn: <?php echo esc_attr( $laag->name ); ?>"
-                    >
+                        style="--dvr-lijn-kleur: <?php echo esc_attr( $lijn_kleur ); ?>; -webkit-mask-image: url('<?php echo esc_url( $overlay_url ); ?>'); mask-image: url('<?php echo esc_url( $overlay_url ); ?>');"
+                        role="img"
+                        aria-label="Route-lijn: <?php echo esc_attr( $laag->name ); ?>"
+                    ></div>
                 <?php endforeach; ?>
 
                 <?php if ( $infopunten->have_posts() ) : while ( $infopunten->have_posts() ) : $infopunten->the_post();
