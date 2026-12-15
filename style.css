@@ -22,12 +22,14 @@
     --dvr-groen: #4a7c59;
     --dvr-rood: #b03a2e;
     --dvr-blauw: #2e5fb0;
-    /* Klantfeedback "overal hetzelfde lettertype": koppen in de lopende
-       tekst (bericht-titels, "Deel je idee", reacties) in hetzelfde
-       lettertype als de paginatitels elders op de site (kaart-logo,
-       haltepagina-titel, subpagina-titel in het overlay-kader), i.p.v. het
-       losse Fredoka dat hier eerder alleen voor deze koppen geladen werd. */
-    --dvr-titel-font: Verdana, 'DejaVu Sans', Geneva, Tahoma, sans-serif;
+    /* Klantfeedback "overal hetzelfde lettertype" — twee gedeelde
+       lettertype-stacks (zelfde namen/waarden als Mitchell inmiddels ook in
+       de kaart-plugin gebruikt, zie plugin droomvrouwroute-kaart), zodat
+       kaart, menu, subpagina's en haltepagina's allemaal naar dezelfde bron
+       verwijzen i.p.v. losse herhaalde font-family's per bestand. */
+    --dvr-sans: Verdana, 'DejaVu Sans', Geneva, Tahoma, sans-serif;
+    --dvr-serif: 'Literata', Georgia, 'Times New Roman', serif;
+    --dvr-titel-font: var(--dvr-sans);
 }
 
 /* ========================================
@@ -44,7 +46,7 @@ body {
        overal hetzelfde is. De @font-face staat in
        assets/css/subpagina-overlay.css, dat op elke paginasjabloon al
        geladen wordt via droomvrouwroute_render_kaart_pagina(). */
-    font-family: 'Literata', 'Georgia', 'Times New Roman', serif;
+    font-family: var(--dvr-serif);
     margin: 0;
     padding: 0;
     background-color: var(--dvr-crème);
@@ -190,6 +192,80 @@ img {
 }
 
 /* ---- Informatiepunt in het overlay-kader (klik op een puntje op de kaart) ---- */
+/* Zelfde lijnkop + bolletjes/driehoekjes-navigatiestrip als op de volledige
+   haltepagina (single-infopunt.php, "Mitchell"-ontwerp) — hier met gewone
+   CSS i.p.v. Tailwind, zodat het in het doorzichtige overlay-kader past
+   zonder de rest van de site te beïnvloeden. */
+
+.dvr-infopunt-lijnkop {
+    margin: -0.5rem 0 1.75rem;
+}
+
+.dvr-infopunt-lijnkop-rij {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.dvr-infopunt-lijnnaam {
+    margin: 0;
+    font-family: var(--dvr-sans);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-size: 1rem;
+    color: var(--dvr-lijn-kleur, var(--dvr-navy));
+}
+
+.dvr-infopunt-lijnaantal {
+    margin: 0;
+    font-style: italic;
+    opacity: 0.75;
+    font-size: 0.85rem;
+}
+
+.dvr-infopunt-navstrip {
+    position: relative;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.dvr-infopunt-navstrip::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 50%;
+    height: 3px;
+    background: var(--dvr-lijn-kleur, var(--dvr-navy));
+    opacity: 0.5;
+}
+
+.dvr-infopunt-navstrip li {
+    position: relative;
+}
+
+.dvr-infopunt-navstrip a {
+    display: block;
+    line-height: 0;
+}
+
+.dv-marker.dvr-infopunt-marker {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.dv-marker.dvr-infopunt-marker svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
 
 .dvr-infopunt-foto {
     display: block;
@@ -300,6 +376,7 @@ img {
     border-radius: 50%;
     background: var(--dvr-crème, #f4ecc9);
     color: var(--dvr-navy, #0c0940);
+    font-family: var(--dvr-sans);
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;

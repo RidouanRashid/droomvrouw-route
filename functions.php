@@ -194,7 +194,7 @@ add_action( 'wp_head', 'droomvrouwroute_halte_js_klasse', 0 );
 /**
  * Genummerd halte-bolletje, zoals dv_marker() uit de projecten-merge.
  * Bolletje = vast droomstation, driehoekje = nieuw station (veld
- * "type_station" op het informatiepunt) — zelfde onderscheid als de
+ * "station_type" op het informatiepunt) — zelfde onderscheid als de
  * puntjes/legenda op de kaart (plattegrond.css).
  */
 function droomvrouwroute_halte_marker( $nummer, $actief = false, $klasse = 'size-12', $type_station = 'vast' ) {

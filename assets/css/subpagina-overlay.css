@@ -44,7 +44,7 @@
     background: rgba(244, 236, 201, 0.72);
     color: var(--dvr-navy, #0c0940);
     text-shadow: 0 1px 2px rgba(244, 236, 201, 0.5);
-    font-family: 'Literata', 'Georgia', 'Times New Roman', serif;
+    font-family: var(--dvr-serif, 'Literata', 'Georgia', 'Times New Roman', serif);
     border: 1px solid var(--dvr-rand, #ddd2ad);
     box-shadow: 0 1.5rem 3rem rgba(12, 9, 64, 0.35);
     padding: 2.5rem 2.25rem 3rem;
@@ -69,6 +69,7 @@
     border-radius: 50%;
     background: var(--dvr-crème, #f4ecc9);
     color: var(--dvr-navy, #0c0940);
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-size: 1.4rem;
     line-height: 1;
     cursor: pointer;
@@ -83,7 +84,7 @@
    site — subpagina of halte — er hetzelfde uitziet. */
 .dvr-overlay-inhoud h1 {
     clear: both;
-    font-family: Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif;
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-weight: 700;
     letter-spacing: 0.04em;
     font-size: clamp(2rem, 4vw, 3rem);

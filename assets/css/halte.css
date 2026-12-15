@@ -1,17 +1,10 @@
 /* ========================================
    HALTEPAGINA (single-infopunt.php)
    De vormgeving komt uit Mitchells stylesheet (assets/dist/main.css).
-   Hier alleen het menu in het lettertype van de kaart:
-   Trebuchet MS Bold met 0.2em letterafstand.
+   Het menu (.nav-heading/.nav-list) gebruikt daarin al font-sans (Verdana,
+   --dvr-sans) — zelfde lettertype als de kaart, dus hier geen eigen
+   override meer nodig.
    ======================================== */
-
-.nav-heading,
-.nav-list,
-.nav-list a {
-    font-family: 'Trebuchet MS', 'Trebuchet MS Bold', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-}
 
 /* ========================================
    Kop gelijk aan de kaart (voorpagina), zie kaart-menu.css:

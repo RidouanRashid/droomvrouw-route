@@ -65,7 +65,7 @@ $dvr_venster       = array_slice( $dvr_haltes, $dvr_venster_start, 3, true );
                             ?>
                             <li>
                                 <a href="<?php echo esc_url( get_permalink( $dvr_halte ) ); ?>" class="block rounded-full"<?php echo $dvr_actief ? ' aria-current="page"' : ''; ?>>
-                                    <?php echo droomvrouwroute_halte_marker( $dvr_nr + 1, $dvr_actief, 'size-11 lg:size-14', get_post_meta( $dvr_halte->ID, 'type_station', true ) ); ?>
+                                    <?php echo droomvrouwroute_halte_marker( $dvr_nr + 1, $dvr_actief, 'size-11 lg:size-14', get_post_meta( $dvr_halte->ID, 'station_type', true ) ); ?>
                                     <span class="sr-only"><?php printf( 'Halte %1$d van %2$d: %3$s', $dvr_nr + 1, $dvr_totaal, esc_html( get_the_title( $dvr_halte ) ) ); ?></span>
                                 </a>
                             </li>
