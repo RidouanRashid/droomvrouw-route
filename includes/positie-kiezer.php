@@ -49,27 +49,45 @@ function droomvrouwroute_positie_kiezer_render( $post ) {
     $x = ( '' === $x ) ? 50 : $x;
     $y = ( '' === $y ) ? 50 : $y;
 
-    $overlays = array();
-    $termen   = wp_get_post_terms( $post->ID, 'laag' );
+    // Alle lagen met een overlay-afbeelding, niet alleen de (eventueel nog
+    // niet opgeslagen) lagen van dít informatiepunt — zodat de lijn hieronder
+    // meteen meebeweegt met het aan/uitvinken in het "Laag"-vak hiernaast,
+    // ook bij een gloednieuw, nog niet opgeslagen informatiepunt.
+    $alle_overlays = array();
+    $alle_lagen    = get_terms( array( 'taxonomy' => 'laag', 'hide_empty' => false ) );
+    if ( ! is_wp_error( $alle_lagen ) ) {
+        foreach ( $alle_lagen as $laag_term ) {
+            $overlay_url = droomvrouwroute_afbeelding_url( get_term_meta( $laag_term->term_id, 'lijn_overlay', true ) );
+            if ( $overlay_url ) {
+                $alle_overlays[ $laag_term->term_id ] = $overlay_url;
+            }
+        }
+    }
+
+    $gekozen_term_ids = array();
+    $termen           = wp_get_post_terms( $post->ID, 'laag' );
     if ( ! is_wp_error( $termen ) ) {
         foreach ( $termen as $term ) {
-            $overlay_url = droomvrouwroute_afbeelding_url( get_term_meta( $term->term_id, 'lijn_overlay', true ) );
-            if ( $overlay_url ) {
-                $overlays[] = $overlay_url;
-            }
+            $gekozen_term_ids[] = $term->term_id;
         }
     }
     ?>
     <p class="description">
-        <?php esc_html_e( 'Klik op de kaart om dit informatiepunt te plaatsen. De route-lijn van de gekoppelde laag wordt hieronder getoond zodat je precies op de route kunt klikken. Sla "Laag" (hiernaast/onder) eerst op en herlaad deze pagina als de lijn nog niet zichtbaar is.', 'droomvrouwroute' ); ?>
+        <?php esc_html_e( 'Klik op de kaart om dit informatiepunt te plaatsen. De route-lijn van de aangevinkte laag/lagen hiernaast wordt hieronder getoond zodat je precies op de route kunt klikken — dat werkt al vóór het opslaan, gewoon door een laag aan/uit te vinken.', 'droomvrouwroute' ); ?>
     </p>
     <div
         id="dvr-positie-kiezer"
         style="position: relative; width: 100%; max-width: 40rem; aspect-ratio: <?php echo esc_attr( $kaart_breedte ); ?> / <?php echo esc_attr( $kaart_hoogte ); ?>; background: #f4ecc9; overflow: hidden; cursor: crosshair; border: 1px solid #ddd;"
     >
         <img src="<?php echo esc_url( $kaart_url ); ?>" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none;">
-        <?php foreach ( $overlays as $overlay_url ) : ?>
-            <img src="<?php echo esc_url( $overlay_url ); ?>" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none;">
+        <?php foreach ( $alle_overlays as $term_id => $overlay_url ) : ?>
+            <img
+                src="<?php echo esc_url( $overlay_url ); ?>"
+                alt=""
+                class="dvr-positie-kiezer-laag-overlay"
+                data-term-id="<?php echo esc_attr( $term_id ); ?>"
+                style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: <?php echo in_array( $term_id, $gekozen_term_ids, true ) ? 'block' : 'none'; ?>;"
+            >
         <?php endforeach; ?>
         <div
             id="dvr-positie-marker"
@@ -155,6 +173,24 @@ function droomvrouwroute_positie_kiezer_render( $post ) {
         }
         marker.addEventListener( 'pointerup', slependStoppen );
         marker.addEventListener( 'pointercancel', slependStoppen );
+
+        /* Lijn-overlay(s) live aan/uit laten gaan met het "Laag"-vak
+           hiernaast (tax_input[laag][]), ook vóór het opslaan — dit loste
+           het probleem op dat een nieuw informatiepunt nog geen zichtbare
+           route-lijn had totdat je eerst opsloeg en de pagina herlaadde. */
+        function overlaysBijwerken() {
+            var aangevinkt = Array.prototype.map.call(
+                document.querySelectorAll( 'input[name="tax_input[laag][]"]:checked' ),
+                function ( input ) { return input.value; }
+            );
+            vlak.querySelectorAll( '.dvr-positie-kiezer-laag-overlay' ).forEach( function ( img ) {
+                img.style.display = aangevinkt.indexOf( img.getAttribute( 'data-term-id' ) ) !== -1 ? 'block' : 'none';
+            } );
+        }
+        document.querySelectorAll( 'input[name="tax_input[laag][]"]' ).forEach( function ( input ) {
+            input.addEventListener( 'change', overlaysBijwerken );
+        } );
+        overlaysBijwerken();
     } )();
     </script>
     <?php

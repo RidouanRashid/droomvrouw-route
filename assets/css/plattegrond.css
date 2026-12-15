@@ -181,6 +181,7 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     padding: 0.55rem 0.8rem;
     border: 1px solid var(--dvr-rand, #ddd2ad);
     border-radius: 8px;
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-size: 0.95rem;
     background: #fff;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
@@ -208,6 +209,7 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     border: none;
     background: none;
     cursor: pointer;
+    font-family: var(--dvr-sans, Verdana, "DejaVu Sans", Geneva, Tahoma, sans-serif);
     font-size: 0.9rem;
     border-bottom: 1px solid var(--dvr-rand, #ddd2ad);
 }
@@ -265,7 +267,8 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
 }
 
 .basis-kaart {
-    opacity: var(--dvr-kaart-dekking, 0.6);
+    /* Klantfeedback: de kaart zelf mag niet doorzichtig zijn. */
+    opacity: var(--dvr-kaart-dekking, 1);
 }
 
 .laag-overlay {
@@ -274,7 +277,7 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
 }
 
 .laag-overlay.is-actief {
-    opacity: var(--dvr-route-dekking, 0.7);
+    opacity: var(--dvr-route-dekking, 1);
 }
 
 /* ---- Infopunt-markers ---- */
@@ -309,7 +312,10 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(161, 61, 43, 0.35), rgba(161, 61, 43, 0) 72%);
+    /* Klantfeedback "Kleurverandering bij de puntjes": gloed in de kleur van
+       de eigen lijn (--dvr-punt-kleur, gezet per data-laag in
+       droomvrouwroute_render_kaart_pagina), i.p.v. altijd rood. */
+    background: radial-gradient(circle, color-mix(in srgb, var(--dvr-punt-kleur, #a13d2b) 55%, transparent), transparent 72%);
     opacity: 0;
     transform: scale(0.5);
     transition: transform 0.25s ease, opacity 0.25s ease;
@@ -321,9 +327,14 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     height: 1.2rem;
     border-radius: 58% 42% 63% 37% / 45% 58% 42% 55%;
     border: 2px solid #fdf8e8;
-    background: var(--dvr-inkt, #a13d2b);
+    background: var(--dvr-punt-kleur, var(--dvr-inkt, #a13d2b));
     box-shadow: 0 1px 4px rgba(20, 10, 5, 0.5);
-    transition: transform 0.2s ease, border-radius 0.2s ease;
+    transition: transform 0.2s ease, border-radius 0.2s ease, filter 0.2s ease;
+}
+
+.infopunt-marker:hover::after,
+.infopunt-marker:focus-visible::after {
+    filter: saturate(1.4) brightness(0.88);
 }
 
 .infopunt-marker:nth-of-type(3n)::after {
@@ -334,18 +345,28 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
     border-radius: 62% 38% 55% 45% / 40% 60% 40% 60%;
 }
 
-/* Nieuw station: driehoek i.p.v. bolletje (veld "Soort station"). */
+/* Nieuw station: het echte, handgetekende driehoek-icoon (veld "Soort
+   station") i.p.v. een strakke CSS-vorm — als CSS-mask, zodat de vorm uit
+   het icoon komt maar de kleur toch gewoon --dvr-punt-kleur blijft volgen. */
 .infopunt-marker.is-nieuw::after {
+    content: '';
     border: 0;
     border-radius: 0;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
     box-shadow: none;
+    background: var(--dvr-punt-kleur, var(--dvr-inkt, #a13d2b));
+    -webkit-mask-image: url("../img/markers/triangle.svg");
+    mask-image: url("../img/markers/triangle.svg");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
     transform: scale(1.35);
 }
 
 .infopunt-marker.is-nieuw:hover::after,
 .infopunt-marker.is-nieuw:focus-visible::after {
-    border-radius: 0;
     transform: scale(1.7);
 }
 
@@ -504,7 +525,15 @@ body.dvr-overlay-open .dvr-paneel-lijnen {
 }
 
 .dvr-legenda-symbool--nieuw {
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    /* Zelfde icoon als de echte driehoek-marker op de kaart hierboven. */
+    -webkit-mask-image: url("../img/markers/triangle.svg");
+    mask-image: url("../img/markers/triangle.svg");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
 }
 
 .dvr-legenda-knop {

@@ -84,6 +84,34 @@ function droomvrouwroute_kaart_shortcode() {
         $subpagina_per_titel[ mb_strtolower( $subpagina_item['titel'] ) ] = $subpagina_item['url'];
     }
 
+    // Klantfeedback "Woorden op de lijnen doorverwijzen naar dezelfde soort":
+    // een woord op een lijn dat geen eigen subpagina heeft (bv. "EDUCATIE")
+    // verwijst naar de eerste halte op de basisroute met hetzelfde subthema,
+    // zodat je bij dat woord altijd bij een halte van "dezelfde soort" komt.
+    $subthema_per_titel = array();
+    $route_haltes_ids   = get_posts( array(
+        'post_type'      => 'infopunt',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+        'tax_query'      => array(
+            array(
+                'taxonomy' => 'laag',
+                'field'    => 'slug',
+                'terms'    => 'basisroute',
+            ),
+        ),
+    ) );
+    foreach ( $route_haltes_ids as $route_halte_id ) {
+        $subthema = trim( (string) get_post_meta( $route_halte_id, 'subthema', true ) );
+        if ( '' === $subthema ) {
+            continue;
+        }
+        $subthema_sleutel = mb_strtolower( $subthema );
+        if ( ! isset( $subthema_per_titel[ $subthema_sleutel ] ) ) {
+            $subthema_per_titel[ $subthema_sleutel ] = get_permalink( $route_halte_id );
+        }
+    }
+
     ob_start();
     ?>
     <div class="dvr-kaart-wrap">
@@ -179,9 +207,13 @@ function droomvrouwroute_kaart_shortcode() {
                         // infopuntje bij. Komt de titel overeen met een
                         // subpagina (bv. "PROJECTEN"), dan wordt het een
                         // onzichtbare link daarnaartoe.
-                        $subpagina_url = isset( $subpagina_per_titel[ mb_strtolower( trim( get_the_title() ) ) ] )
-                            ? $subpagina_per_titel[ mb_strtolower( trim( get_the_title() ) ) ]
+                        $lijn_titel_sleutel = mb_strtolower( trim( get_the_title() ) );
+                        $subpagina_url      = isset( $subpagina_per_titel[ $lijn_titel_sleutel ] )
+                            ? $subpagina_per_titel[ $lijn_titel_sleutel ]
                             : '';
+                        if ( ! $subpagina_url && isset( $subthema_per_titel[ $lijn_titel_sleutel ] ) ) {
+                            $subpagina_url = $subthema_per_titel[ $lijn_titel_sleutel ];
+                        }
                         if ( $subpagina_url ) :
                             ?>
                             <a
